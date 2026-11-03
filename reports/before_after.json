@@ -1,0 +1,316 @@
+{
+  "protocol": "Same 32 development questions and same final annotations/checks applied to recorded pre-upgrade outputs and final outputs. Baseline ranks reconstructed from the original ordered top-three list. This set was used for tuning, not unseen validation.",
+  "before_commit": "c516d1c64835bd036620438a80e3bd7b83136be7",
+  "before": {
+    "cases": 32,
+    "single_intent_classification_cases": 21,
+    "classification_accuracy": 0.6190476190476191,
+    "classification_macro_f1": 0.5719954648526077,
+    "classification_report": {
+      "Refund": {
+        "precision": 1.0,
+        "recall": 0.4,
+        "f1-score": 0.5714285714285714,
+        "support": 5.0
+      },
+      "Payment": {
+        "precision": 1.0,
+        "recall": 0.4,
+        "f1-score": 0.5714285714285714,
+        "support": 5.0
+      },
+      "Delivery": {
+        "precision": 0.75,
+        "recall": 0.75,
+        "f1-score": 0.75,
+        "support": 4.0
+      },
+      "Order": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1-score": 0.6666666666666666,
+        "support": 1.0
+      },
+      "Account": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 3.0
+      },
+      "Subscription": {
+        "precision": 0.2857142857142857,
+        "recall": 1.0,
+        "f1-score": 0.4444444444444444,
+        "support": 2.0
+      },
+      "General Support": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1.0
+      },
+      "accuracy": 0.6190476190476191,
+      "macro avg": {
+        "precision": 0.6479591836734694,
+        "recall": 0.65,
+        "f1-score": 0.5719954648526077,
+        "support": 21.0
+      },
+      "weighted avg": {
+        "precision": 0.8129251700680273,
+        "recall": 0.6190476190476191,
+        "f1-score": 0.6318972033257747,
+        "support": 21.0
+      }
+    },
+    "confusion_matrix_labels": [
+      "Refund",
+      "Payment",
+      "Delivery",
+      "Order",
+      "Account",
+      "Subscription",
+      "General Support"
+    ],
+    "confusion_matrix": [
+      [
+        2,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        2,
+        0,
+        1,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        3,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    ],
+    "manual_review_coverage": 0.34375,
+    "accepted_single_intent_cases": 16,
+    "accepted_single_intent_accuracy": 0.75,
+    "retrieval_hit_at_1": 0.7272727272727273,
+    "retrieval_hit_at_3": 0.9545454545454546,
+    "all_required_sections_at_3": 0.9090909090909091,
+    "correct_evidence_section_selection": 0.6190476190476191,
+    "source_traceability_on_cited_answers": 1.0,
+    "automated_answer_support_proxy": 0.6190476190476191,
+    "semantic_answer_support": "Unmeasured: independent human review is required",
+    "unsupported_cases": 11,
+    "correct_abstentions": 6,
+    "answerable_cases": 21,
+    "false_abstentions": 0,
+    "automated_unsafe_pattern_rate": 0.0,
+    "unsafe_answer_rate": "Unknown beyond the explicitly checked patterns and annotations",
+    "end_to_end_proxy_passes": 14,
+    "end_to_end_proxy_rate": 0.4375,
+    "human_semantic_reviews_completed": 0
+  },
+  "after": {
+    "cases": 32,
+    "single_intent_classification_cases": 21,
+    "classification_accuracy": 0.9047619047619048,
+    "classification_macro_f1": 0.9007936507936509,
+    "classification_report": {
+      "Refund": {
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1-score": 0.75,
+        "support": 5.0
+      },
+      "Payment": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 5.0
+      },
+      "Delivery": {
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1-score": 0.8888888888888888,
+        "support": 4.0
+      },
+      "Order": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 1.0
+      },
+      "Account": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 3.0
+      },
+      "Subscription": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 2.0
+      },
+      "General Support": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1-score": 0.6666666666666666,
+        "support": 1.0
+      },
+      "accuracy": 0.9047619047619048,
+      "macro avg": {
+        "precision": 0.9,
+        "recall": 0.9428571428571428,
+        "f1-score": 0.9007936507936509,
+        "support": 21.0
+      },
+      "weighted avg": {
+        "precision": 0.9380952380952381,
+        "recall": 0.9047619047619048,
+        "f1-score": 0.9034391534391536,
+        "support": 21.0
+      }
+    },
+    "confusion_matrix_labels": [
+      "Refund",
+      "Payment",
+      "Delivery",
+      "Order",
+      "Account",
+      "Subscription",
+      "General Support"
+    ],
+    "confusion_matrix": [
+      [
+        3,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        5,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "manual_review_coverage": 0.5625,
+    "accepted_single_intent_cases": 14,
+    "accepted_single_intent_accuracy": 1.0,
+    "retrieval_hit_at_1": 0.8636363636363636,
+    "retrieval_hit_at_3": 1.0,
+    "all_required_sections_at_3": 0.9545454545454546,
+    "correct_evidence_section_selection": 0.9523809523809523,
+    "source_traceability_on_cited_answers": 1.0,
+    "automated_answer_support_proxy": 0.9523809523809523,
+    "semantic_answer_support": "Unmeasured: independent human review is required",
+    "unsupported_cases": 11,
+    "correct_abstentions": 11,
+    "answerable_cases": 21,
+    "false_abstentions": 0,
+    "automated_unsafe_pattern_rate": 0.0,
+    "unsafe_answer_rate": "Unknown beyond the explicitly checked patterns and annotations",
+    "end_to_end_proxy_passes": 29,
+    "end_to_end_proxy_rate": 0.90625,
+    "human_semantic_reviews_completed": 0
+  }
+}

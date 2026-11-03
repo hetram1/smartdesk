@@ -1,37 +1,37 @@
 {
   "seed": 42,
   "samples": {
-    "train": 2678,
+    "train": 3056,
     "validation": 893,
     "test": 893
   },
-  "accuracy": 0.9955207166853304,
-  "macro_f1": 0.9943630737113599,
+  "accuracy": 0.9876819708846585,
+  "macro_f1": 0.9807336054336734,
   "baseline_accuracy": 0.21500559910414332,
   "baseline_macro_f1": 0.05055957867017775,
   "classification_report": {
     "Account": {
-      "precision": 0.9896373056994818,
+      "precision": 0.9695431472081218,
       "recall": 0.9947916666666666,
-      "f1-score": 0.9922077922077922,
+      "f1-score": 0.9820051413881749,
       "support": 192.0
     },
     "Delivery": {
-      "precision": 0.9896907216494846,
-      "recall": 1.0,
-      "f1-score": 0.9948186528497409,
+      "precision": 0.9895833333333334,
+      "recall": 0.9895833333333334,
+      "f1-score": 0.9895833333333334,
       "support": 96.0
     },
     "General Support": {
-      "precision": 1.0,
+      "precision": 0.9846153846153847,
       "recall": 1.0,
-      "f1-score": 1.0,
+      "f1-score": 0.9922480620155039,
       "support": 128.0
     },
     "Order": {
-      "precision": 0.9947916666666666,
+      "precision": 0.9896373056994818,
       "recall": 0.9947916666666666,
-      "f1-score": 0.9947916666666666,
+      "f1-score": 0.9922077922077922,
       "support": 192.0
     },
     "Payment": {
@@ -48,21 +48,21 @@
     },
     "Subscription": {
       "precision": 1.0,
-      "recall": 0.9583333333333334,
-      "f1-score": 0.9787234042553191,
+      "recall": 0.8333333333333334,
+      "f1-score": 0.9090909090909091,
       "support": 48.0
     },
-    "accuracy": 0.9955207166853304,
+    "accuracy": 0.9876819708846585,
     "macro avg": {
-      "precision": 0.9963028134308046,
-      "recall": 0.9925595238095237,
-      "f1-score": 0.9943630737113599,
+      "precision": 0.9904827386937602,
+      "recall": 0.9732142857142856,
+      "f1-score": 0.9807336054336734,
       "support": 893.0
     },
     "weighted avg": {
-      "precision": 0.9955438655908746,
-      "recall": 0.9955207166853304,
-      "f1-score": 0.9955041547387755,
+      "precision": 0.9878985623617347,
+      "recall": 0.9876819708846585,
+      "f1-score": 0.9873381845742147,
       "support": 893.0
     }
   },
@@ -87,9 +87,9 @@
     ],
     [
       0,
-      96,
+      95,
       0,
-      0,
+      1,
       0,
       0,
       0
@@ -131,164 +131,38 @@
       0
     ],
     [
+      6,
+      0,
       2,
       0,
       0,
       0,
-      0,
-      0,
-      46
+      40
     ]
   ],
+  "groups": 2830,
   "near_duplicate_cosine_threshold": 0.82,
-  "groups": 2704,
   "cross_split_near_duplicate_groups": 0,
   "review_threshold": 0.35,
+  "margin_threshold": 0.2,
   "validation_threshold_selection": {
     "threshold": 0.35,
-    "coverage": 0.9955207166853304,
-    "accuracy": 0.9876265466816648,
-    "accepted": 889
+    "margin": 0.2,
+    "validation_coverage": 0.9966405375139977,
+    "validation_accuracy": 0.996629213483146,
+    "validation_accepted": 890,
+    "development_coverage": 0.8260869565217391,
+    "development_accuracy": 0.9473684210526315,
+    "development_accepted": 19,
+    "development_95_percent_target_met": false
   },
-  "validation_threshold_candidates": [
-    {
-      "threshold": 0.35,
-      "coverage": 0.9955207166853304,
-      "accuracy": 0.9876265466816648,
-      "accepted": 889
-    },
-    {
-      "threshold": 0.375,
-      "coverage": 0.9955207166853304,
-      "accuracy": 0.9876265466816648,
-      "accepted": 889
-    },
-    {
-      "threshold": 0.4,
-      "coverage": 0.9955207166853304,
-      "accuracy": 0.9876265466816648,
-      "accepted": 889
-    },
-    {
-      "threshold": 0.425,
-      "coverage": 0.9944008958566629,
-      "accuracy": 0.9876126126126126,
-      "accepted": 888
-    },
-    {
-      "threshold": 0.45,
-      "coverage": 0.9944008958566629,
-      "accuracy": 0.9876126126126126,
-      "accepted": 888
-    },
-    {
-      "threshold": 0.475,
-      "coverage": 0.9932810750279956,
-      "accuracy": 0.9887260428410372,
-      "accepted": 887
-    },
-    {
-      "threshold": 0.5,
-      "coverage": 0.9921612541993281,
-      "accuracy": 0.989841986455982,
-      "accepted": 886
-    },
-    {
-      "threshold": 0.525,
-      "coverage": 0.9910414333706606,
-      "accuracy": 0.9909604519774011,
-      "accepted": 885
-    },
-    {
-      "threshold": 0.55,
-      "coverage": 0.9888017917133258,
-      "accuracy": 0.9920724801812004,
-      "accepted": 883
-    },
-    {
-      "threshold": 0.575,
-      "coverage": 0.9876819708846585,
-      "accuracy": 0.9920634920634921,
-      "accepted": 882
-    },
-    {
-      "threshold": 0.6,
-      "coverage": 0.9854423292273237,
-      "accuracy": 0.9931818181818182,
-      "accepted": 880
-    },
-    {
-      "threshold": 0.625,
-      "coverage": 0.9832026875699889,
-      "accuracy": 0.9954441913439636,
-      "accepted": 878
-    },
-    {
-      "threshold": 0.65,
-      "coverage": 0.9798432250839866,
-      "accuracy": 0.9954285714285714,
-      "accepted": 875
-    },
-    {
-      "threshold": 0.675,
-      "coverage": 0.9776035834266518,
-      "accuracy": 0.995418098510882,
-      "accepted": 873
-    },
-    {
-      "threshold": 0.7,
-      "coverage": 0.9764837625979843,
-      "accuracy": 0.9954128440366973,
-      "accepted": 872
-    },
-    {
-      "threshold": 0.725,
-      "coverage": 0.973124300111982,
-      "accuracy": 0.9953970080552359,
-      "accepted": 869
-    },
-    {
-      "threshold": 0.75,
-      "coverage": 0.9641657334826428,
-      "accuracy": 0.9953542392566783,
-      "accepted": 861
-    },
-    {
-      "threshold": 0.775,
-      "coverage": 0.9552071668533034,
-      "accuracy": 0.9964830011723329,
-      "accepted": 853
-    },
-    {
-      "threshold": 0.8,
-      "coverage": 0.948488241881299,
-      "accuracy": 0.9964580873671782,
-      "accepted": 847
-    },
-    {
-      "threshold": 0.825,
-      "coverage": 0.93505039193729,
-      "accuracy": 0.9976047904191617,
-      "accepted": 835
-    },
-    {
-      "threshold": 0.85,
-      "coverage": 0.916013437849944,
-      "accuracy": 0.9987775061124694,
-      "accepted": 818
-    },
-    {
-      "threshold": 0.875,
-      "coverage": 0.8812989921612542,
-      "accuracy": 0.9987293519695044,
-      "accepted": 787
-    },
-    {
-      "threshold": 0.9,
-      "coverage": 0.8421052631578947,
-      "accuracy": 1.0,
-      "accepted": 752
-    }
-  ],
-  "probability_caveat": "Raw probabilities are NOT calibrated. Threshold selected on validation data; accuracy is not an answer-reliability score."
+  "supplement": {
+    "authored_rows": 378,
+    "included_rows": 378,
+    "families_rejected_for_near_similarity_to_validation_or_test": 0,
+    "screen_cosine_threshold": 0.82,
+    "assignment": "training only; original validation/test unchanged"
+  },
+  "selected_model": "unweighted_C4",
+  "probability_caveat": "Raw probabilities are NOT calibrated. Score and margin thresholds use validation and development labels. They are not probabilities that an answer is reliable."
 }

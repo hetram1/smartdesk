@@ -4463,3 +4463,381 @@ please help: there are two settled debits from one payment today,Payment,duplica
 i don't know how to retrieve the pin code of my user,Account,recover_password,bitext_synthetic,,2050,train
 i have to sue the entity profile how can i do it,Account,switch_account,bitext_synthetic,,2703,train
 i want help to check your accepted payment options,Payment,check_payment_methods,bitext_synthetic,,653,validation
+cancelled purchase and the amount is still missing,Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_0,2794,train
+"hello, cancelled purchase and the amount is still missing",Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_0,2794,train
+please help: cancelled purchase and the amount is still missing,Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_0,2794,train
+since i ended the order the cash has not come back,Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_1,2795,train
+"hello, since i ended the order the cash has not come back",Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_1,2795,train
+please help: since i ended the order the cash has not come back,Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_1,2795,train
+it has been a week after cancellation without any credit,Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_2,2804,train
+"hello, it has been a week after cancellation without any credit",Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_2,2804,train
+please help: it has been a week after cancellation without any credit,Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_2,2804,train
+i sent the item back and am waiting to be reimbursed,Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_3,2805,train
+"hello, i sent the item back and am waiting to be reimbursed",Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_3,2805,train
+please help: i sent the item back and am waiting to be reimbursed,Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_3,2805,train
+the returned product has not been credited to my card,Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_4,2806,train
+"hello, the returned product has not been credited to my card",Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_4,2806,train
+please help: the returned product has not been credited to my card,Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_4,2806,train
+how many working days does an approved return payment need,Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_5,2807,train
+"hello, how many working days does an approved return payment need",Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_5,2807,train
+please help: how many working days does an approved return payment need,Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_5,2807,train
+i would like the cost of my returned goods back,Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_6,2808,train
+"hello, i would like the cost of my returned goods back",Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_6,2808,train
+please help: i would like the cost of my returned goods back,Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_6,2808,train
+when does the repayment waiting period begin,Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_7,2809,train
+"hello, when does the repayment waiting period begin",Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_7,2809,train
+please help: when does the repayment waiting period begin,Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_7,2809,train
+what is the deadline to send something back,Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_8,2810,train
+"hello, what is the deadline to send something back",Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_8,2810,train
+please help: what is the deadline to send something back,Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_8,2810,train
+are made to order goods eligible for returns,Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_9,2811,train
+"hello, are made to order goods eligible for returns",Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_9,2811,train
+please help: are made to order goods eligible for returns,Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_9,2811,train
+can worn products be sent back for money,Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_10,2796,train
+"hello, can worn products be sent back for money",Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_10,2796,train
+please help: can worn products be sent back for money,Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_10,2796,train
+do you cover the original postage when an item is wrong,Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_11,2797,train
+"hello, do you cover the original postage when an item is wrong",Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_11,2797,train
+please help: do you cover the original postage when an item is wrong,Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_11,2797,train
+the refund approval email came but no credit followed,Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_12,2798,train
+"hello, the refund approval email came but no credit followed",Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_12,2798,train
+please help: the refund approval email came but no credit followed,Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_12,2798,train
+i need the rules for claiming my money back,Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_13,2799,train
+"hello, i need the rules for claiming my money back",Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_13,2799,train
+please help: i need the rules for claiming my money back,Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_13,2799,train
+will the purchase price be reimbursed to the original card,Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_14,2800,train
+"hello, will the purchase price be reimbursed to the original card",Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_14,2800,train
+please help: will the purchase price be reimbursed to the original card,Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_14,2800,train
+the shop approved the refund but the bank has not credited it,Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_15,2801,train
+"hello, the shop approved the refund but the bank has not credited it",Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_15,2801,train
+please help: the shop approved the refund but the bank has not credited it,Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_15,2801,train
+why is my reimbursement taking so long,Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_16,2802,train
+"hello, why is my reimbursement taking so long",Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_16,2802,train
+please help: why is my reimbursement taking so long,Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_16,2802,train
+i cancelled a prepaid purchase and am waiting for the cash,Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_17,2803,train
+"hello, i cancelled a prepaid purchase and am waiting for the cash",Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_17,2803,train
+please help: i cancelled a prepaid purchase and am waiting for the cash,Refund,project_domain_paraphrase,upgrade_synthetic,upgrade_Refund_17,2803,train
+i paid and checkout gave me an error,Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_0,2776,train
+"hello, i paid and checkout gave me an error",Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_0,2776,train
+please help: i paid and checkout gave me an error,Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_0,2776,train
+the bank balance went down but the purchase did not complete,Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_1,2777,train
+"hello, the bank balance went down but the purchase did not complete",Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_1,2777,train
+please help: the bank balance went down but the purchase did not complete,Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_1,2777,train
+two debits show for a single basket,Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_2,2786,train
+"hello, two debits show for a single basket",Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_2,2786,train
+please help: two debits show for a single basket,Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_2,2786,train
+your store took the same amount more than once,Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_3,2787,train
+"hello, your store took the same amount more than once",Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_3,2787,train
+please help: your store took the same amount more than once,Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_3,2787,train
+one payment was posted two times,Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_4,2788,train
+"hello, one payment was posted two times",Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_4,2788,train
+please help: one payment was posted two times,Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_4,2788,train
+a card charge went through without a successful checkout,Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_5,2789,train
+"hello, a card charge went through without a successful checkout",Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_5,2789,train
+please help: a card charge went through without a successful checkout,Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_5,2789,train
+funds left my bank even though the website said declined,Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_6,2790,train
+"hello, funds left my bank even though the website said declined",Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_6,2790,train
+please help: funds left my bank even though the website said declined,Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_6,2790,train
+the transaction appears pending next to a settled debit,Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_7,2791,train
+"hello, the transaction appears pending next to a settled debit",Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_7,2791,train
+please help: the transaction appears pending next to a settled debit,Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_7,2791,train
+should i attempt checkout again after an unclear charge,Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_8,2792,train
+"hello, should i attempt checkout again after an unclear charge",Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_8,2792,train
+please help: should i attempt checkout again after an unclear charge,Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_8,2792,train
+which debit and credit cards can i use here,Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_9,2793,train
+"hello, which debit and credit cards can i use here",Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_9,2793,train
+please help: which debit and credit cards can i use here,Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_9,2793,train
+i am unable to pay at the checkout screen,Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_10,2778,train
+"hello, i am unable to pay at the checkout screen",Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_10,2778,train
+please help: i am unable to pay at the checkout screen,Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_10,2778,train
+i noticed a repeated charge for one transaction,Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_11,2779,train
+"hello, i noticed a repeated charge for one transaction",Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_11,2779,train
+please help: i noticed a repeated charge for one transaction,Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_11,2779,train
+the payment gateway says unsuccessful after debiting funds,Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_12,2780,train
+"hello, the payment gateway says unsuccessful after debiting funds",Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_12,2780,train
+please help: the payment gateway says unsuccessful after debiting funds,Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_12,2780,train
+i want to dispute a duplicated merchant debit,Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_13,2781,train
+"hello, i want to dispute a duplicated merchant debit",Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_13,2781,train
+please help: i want to dispute a duplicated merchant debit,Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_13,2781,train
+there is a bank hold but i did not receive confirmation,Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_14,2782,train
+"hello, there is a bank hold but i did not receive confirmation",Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_14,2782,train
+please help: there is a bank hold but i did not receive confirmation,Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_14,2782,train
+the transaction failed but the cash was deducted,Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_15,2783,train
+"hello, the transaction failed but the cash was deducted",Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_15,2783,train
+please help: the transaction failed but the cash was deducted,Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_15,2783,train
+my credit card was billed again for the same goods,Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_16,2784,train
+"hello, my credit card was billed again for the same goods",Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_16,2784,train
+please help: my credit card was billed again for the same goods,Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_16,2784,train
+is a temporary authorization the same thing as a successful charge,Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_17,2785,train
+"hello, is a temporary authorization the same thing as a successful charge",Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_17,2785,train
+please help: is a temporary authorization the same thing as a successful charge,Payment,project_domain_paraphrase,upgrade_synthetic,upgrade_Payment_17,2785,train
+the package reached me with a shattered item,Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_0,2722,train
+"hello, the package reached me with a shattered item",Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_0,2722,train
+please help: the package reached me with a shattered item,Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_0,2722,train
+the parcel box and contents are badly damaged,Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_1,2723,train
+"hello, the parcel box and contents are badly damaged",Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_1,2723,train
+please help: the parcel box and contents are badly damaged,Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_1,2723,train
+my shipment is overdue by several working days,Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_2,2732,train
+"hello, my shipment is overdue by several working days",Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_2,2732,train
+please help: my shipment is overdue by several working days,Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_2,2732,train
+the courier has not brought the parcel yet,Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_3,2733,train
+"hello, the courier has not brought the parcel yet",Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_3,2733,train
+please help: the courier has not brought the parcel yet,Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_3,2733,train
+tracking claims delivery but nobody received the box,Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_4,2734,train
+"hello, tracking claims delivery but nobody received the box",Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_4,2734,train
+please help: tracking claims delivery but nobody received the box,Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_4,2734,train
+the package seems lost after leaving the warehouse,Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_5,2735,train
+"hello, the package seems lost after leaving the warehouse",Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_5,2735,train
+please help: the package seems lost after leaving the warehouse,Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_5,2735,train
+the delivery person brought broken goods,Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_6,2736,train
+"hello, the delivery person brought broken goods",Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_6,2736,train
+please help: the delivery person brought broken goods,Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_6,2736,train
+the shipping estimate has come and gone,Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_7,2737,train
+"hello, the shipping estimate has come and gone",Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_7,2737,train
+please help: the shipping estimate has come and gone,Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_7,2737,train
+i need help reporting transport damage,Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_8,2738,train
+"hello, i need help reporting transport damage",Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_8,2738,train
+please help: i need help reporting transport damage,Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_8,2738,train
+how soon do i need to report a missing delivered package,Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_9,2739,train
+"hello, how soon do i need to report a missing delivered package",Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_9,2739,train
+please help: how soon do i need to report a missing delivered package,Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_9,2739,train
+the product was smashed during shipping,Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_10,2724,train
+"hello, the product was smashed during shipping",Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_10,2724,train
+please help: the product was smashed during shipping,Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_10,2724,train
+what areas does your courier deliver to,Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_11,2725,train
+"hello, what areas does your courier deliver to",Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_11,2725,train
+please help: what areas does your courier deliver to,Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_11,2725,train
+when should i report an overdue shipment,Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_12,2726,train
+"hello, when should i report an overdue shipment",Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_12,2726,train
+please help: when should i report an overdue shipment,Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_12,2726,train
+the tracking page has been stuck and the parcel is missing,Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_13,2727,train
+"hello, the tracking page has been stuck and the parcel is missing",Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_13,2727,train
+please help: the tracking page has been stuck and the parcel is missing,Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_13,2727,train
+does the store offer overseas shipping,Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_14,2728,train
+"hello, does the store offer overseas shipping",Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_14,2728,train
+please help: does the store offer overseas shipping,Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_14,2728,train
+how much does standard delivery cost,Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_15,2729,train
+"hello, how much does standard delivery cost",Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_15,2729,train
+please help: how much does standard delivery cost,Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_15,2729,train
+the parcel arrived but part of it was cracked,Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_16,2730,train
+"hello, the parcel arrived but part of it was cracked",Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_16,2730,train
+please help: the parcel arrived but part of it was cracked,Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_16,2730,train
+i want someone to investigate an undelivered shipment,Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_17,2731,train
+"hello, i want someone to investigate an undelivered shipment",Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_17,2731,train
+please help: i want someone to investigate an undelivered shipment,Delivery,project_domain_paraphrase,upgrade_synthetic,upgrade_Delivery_17,2731,train
+please cancel the purchase before the warehouse sends it,Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_0,2758,train
+"hello, please cancel the purchase before the warehouse sends it",Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_0,2758,train
+please help: please cancel the purchase before the warehouse sends it,Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_0,2758,train
+can the store stop an order that is already dispatched,Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_1,2759,train
+"hello, can the store stop an order that is already dispatched",Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_1,2759,train
+please help: can the store stop an order that is already dispatched,Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_1,2759,train
+i entered the wrong delivery address at checkout,Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_2,2768,train
+"hello, i entered the wrong delivery address at checkout",Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_2,2768,train
+please help: i entered the wrong delivery address at checkout,Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_2,2768,train
+i need to amend the item quantity before shipping,Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_3,2769,train
+"hello, i need to amend the item quantity before shipping",Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_3,2769,train
+please help: i need to amend the item quantity before shipping,Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_3,2769,train
+where can i edit the address on my purchase,Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_4,2770,train
+"hello, where can i edit the address on my purchase",Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_4,2770,train
+please help: where can i edit the address on my purchase,Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_4,2770,train
+i want to change what is in my order,Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_5,2771,train
+"hello, i want to change what is in my order",Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_5,2771,train
+please help: i want to change what is in my order,Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_5,2771,train
+can you call back an order after it leaves the warehouse,Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_6,2772,train
+"hello, can you call back an order after it leaves the warehouse",Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_6,2772,train
+please help: can you call back an order after it leaves the warehouse,Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_6,2772,train
+the order confirmation email did not arrive,Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_7,2773,train
+"hello, the order confirmation email did not arrive",Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_7,2773,train
+please help: the order confirmation email did not arrive,Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_7,2773,train
+i placed a purchase by mistake and want it stopped,Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_8,2774,train
+"hello, i placed a purchase by mistake and want it stopped",Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_8,2774,train
+please help: i placed a purchase by mistake and want it stopped,Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_8,2774,train
+how do i correct the address for this order,Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_9,2775,train
+"hello, how do i correct the address for this order",Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_9,2775,train
+please help: how do i correct the address for this order,Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_9,2775,train
+can i remove an item from a pending order,Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_10,2760,train
+"hello, can i remove an item from a pending order",Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_10,2760,train
+please help: can i remove an item from a pending order,Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_10,2760,train
+is cancellation available once the courier has it,Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_11,2761,train
+"hello, is cancellation available once the courier has it",Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_11,2761,train
+please help: is cancellation available once the courier has it,Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_11,2761,train
+i want to update the contents of an unshipped purchase,Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_12,2762,train
+"hello, i want to update the contents of an unshipped purchase",Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_12,2762,train
+please help: i want to update the contents of an unshipped purchase,Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_12,2762,train
+please help me place an order on the website,Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_13,2763,train
+"hello, please help me place an order on the website",Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_13,2763,train
+please help: please help me place an order on the website,Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_13,2763,train
+can a dispatched order be modified,Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_14,2764,train
+"hello, can a dispatched order be modified",Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_14,2764,train
+please help: can a dispatched order be modified,Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_14,2764,train
+i need to correct my house number before dispatch,Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_15,2765,train
+"hello, i need to correct my house number before dispatch",Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_15,2765,train
+please help: i need to correct my house number before dispatch,Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_15,2765,train
+the purchase shows no confirmation in my inbox,Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_16,2766,train
+"hello, the purchase shows no confirmation in my inbox",Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_16,2766,train
+please help: the purchase shows no confirmation in my inbox,Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_16,2766,train
+what are the rules for order cancellation,Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_17,2767,train
+"hello, what are the rules for order cancellation",Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_17,2767,train
+please help: what are the rules for order cancellation,Order,project_domain_paraphrase,upgrade_synthetic,upgrade_Order_17,2767,train
+i cannot get into my profile after forgetting the password,Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_0,2704,train
+"hello, i cannot get into my profile after forgetting the password",Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_0,2704,train
+please help: i cannot get into my profile after forgetting the password,Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_0,2704,train
+the password recovery email has not reached my inbox,Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_1,2705,train
+"hello, the password recovery email has not reached my inbox",Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_1,2705,train
+please help: the password recovery email has not reached my inbox,Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_1,2705,train
+i am locked out and need a new sign in link,Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_2,2714,train
+"hello, i am locked out and need a new sign in link",Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_2,2714,train
+please help: i am locked out and need a new sign in link,Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_2,2714,train
+my reset token is no longer valid,Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_3,2715,train
+"hello, my reset token is no longer valid",Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_3,2715,train
+please help: my reset token is no longer valid,Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_3,2715,train
+someone else seems to be using my account,Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_4,2716,train
+"hello, someone else seems to be using my account",Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_4,2716,train
+please help: someone else seems to be using my account,Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_4,2716,train
+how can i regain access without my old mailbox,Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_5,2717,train
+"hello, how can i regain access without my old mailbox",Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_5,2717,train
+please help: how can i regain access without my old mailbox,Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_5,2717,train
+i want to delete my customer profile,Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_6,2718,train
+"hello, i want to delete my customer profile",Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_6,2718,train
+please help: i want to delete my customer profile,Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_6,2718,train
+i mistyped my password too many times,Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_7,2719,train
+"hello, i mistyped my password too many times",Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_7,2719,train
+please help: i mistyped my password too many times,Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_7,2719,train
+the sign in page keeps rejecting my credentials,Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_8,2720,train
+"hello, the sign in page keeps rejecting my credentials",Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_8,2720,train
+please help: the sign in page keeps rejecting my credentials,Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_8,2720,train
+i forgot the secret used to log into my account,Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_9,2721,train
+"hello, i forgot the secret used to log into my account",Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_9,2721,train
+please help: i forgot the secret used to log into my account,Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_9,2721,train
+the emailed password link has expired,Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_10,2706,train
+"hello, the emailed password link has expired",Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_10,2706,train
+please help: the emailed password link has expired,Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_10,2706,train
+i cannot use the registered email any more,Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_11,2707,train
+"hello, i cannot use the registered email any more",Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_11,2707,train
+please help: i cannot use the registered email any more,Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_11,2707,train
+my account may have been compromised,Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_12,2708,train
+"hello, my account may have been compromised",Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_12,2708,train
+please help: my account may have been compromised,Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_12,2708,train
+how do i remove all access to my old profile,Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_13,2709,train
+"hello, how do i remove all access to my old profile",Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_13,2709,train
+please help: how do i remove all access to my old profile,Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_13,2709,train
+help me recover a lost account login,Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_14,2710,train
+"hello, help me recover a lost account login",Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_14,2710,train
+please help: help me recover a lost account login,Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_14,2710,train
+the password reset screen does not work for me,Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_15,2711,train
+"hello, the password reset screen does not work for me",Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_15,2711,train
+please help: the password reset screen does not work for me,Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_15,2711,train
+i need to create a customer account,Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_16,2712,train
+"hello, i need to create a customer account",Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_16,2712,train
+please help: i need to create a customer account,Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_16,2712,train
+can i use an old recovery link again,Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_17,2713,train
+"hello, can i use an old recovery link again",Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_17,2713,train
+please help: can i use an old recovery link again,Account,project_domain_paraphrase,upgrade_synthetic,upgrade_Account_17,2713,train
+end the recurring membership fee before the next cycle,Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_0,2812,train
+"hello, end the recurring membership fee before the next cycle",Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_0,2812,train
+please help: end the recurring membership fee before the next cycle,Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_0,2812,train
+i no longer want to pay for plus each month,Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_1,2813,train
+"hello, i no longer want to pay for plus each month",Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_1,2813,train
+please help: i no longer want to pay for plus each month,Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_1,2813,train
+how do i turn off auto debit for the paid plan,Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_2,2822,train
+"hello, how do i turn off auto debit for the paid plan",Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_2,2822,train
+please help: how do i turn off auto debit for the paid plan,Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_2,2822,train
+the recurring card charge needs to stop,Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_3,2823,train
+"hello, the recurring card charge needs to stop",Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_3,2823,train
+please help: the recurring card charge needs to stop,Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_3,2823,train
+i want to leave the monthly member programme,Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_4,2824,train
+"hello, i want to leave the monthly member programme",Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_4,2824,train
+please help: i want to leave the monthly member programme,Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_4,2824,train
+my plus renewal happened even after i tried to unsubscribe,Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_5,2825,train
+"hello, my plus renewal happened even after i tried to unsubscribe",Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_5,2825,train
+please help: my plus renewal happened even after i tried to unsubscribe,Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_5,2825,train
+please stop the next automatic monthly charge,Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_6,2826,train
+"hello, please stop the next automatic monthly charge",Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_6,2826,train
+please help: please stop the next automatic monthly charge,Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_6,2826,train
+when do benefits finish after ending a membership,Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_7,2827,train
+"hello, when do benefits finish after ending a membership",Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_7,2827,train
+please help: when do benefits finish after ending a membership,Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_7,2827,train
+can cancelling a plan reverse this month's fee,Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_8,2828,train
+"hello, can cancelling a plan reverse this month's fee",Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_8,2828,train
+please help: can cancelling a plan reverse this month's fee,Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_8,2828,train
+i need to manage the card used by the recurring service,Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_9,2829,train
+"hello, i need to manage the card used by the recurring service",Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_9,2829,train
+please help: i need to manage the card used by the recurring service,Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_9,2829,train
+my monthly plus payment was rejected,Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_10,2814,train
+"hello, my monthly plus payment was rejected",Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_10,2814,train
+please help: my monthly plus payment was rejected,Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_10,2814,train
+why has the member access paused after a renewal failure,Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_11,2815,train
+"hello, why has the member access paused after a renewal failure",Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_11,2815,train
+please help: why has the member access paused after a renewal failure,Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_11,2815,train
+is there a yearly plus plan instead of monthly payments,Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_12,2816,train
+"hello, is there a yearly plus plan instead of monthly payments",Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_12,2816,train
+please help: is there a yearly plus plan instead of monthly payments,Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_12,2816,train
+how much is the recurring member fee,Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_13,2817,train
+"hello, how much is the recurring member fee",Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_13,2817,train
+please help: how much is the recurring member fee,Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_13,2817,train
+the auto renew switch has not stayed off,Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_14,2818,train
+"hello, the auto renew switch has not stayed off",Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_14,2818,train
+please help: the auto renew switch has not stayed off,Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_14,2818,train
+i want a confirmation that the paid plan will not renew,Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_15,2819,train
+"hello, i want a confirmation that the paid plan will not renew",Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_15,2819,train
+please help: i want a confirmation that the paid plan will not renew,Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_15,2819,train
+where can i unsubscribe from the ongoing membership,Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_16,2820,train
+"hello, where can i unsubscribe from the ongoing membership",Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_16,2820,train
+please help: where can i unsubscribe from the ongoing membership,Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_16,2820,train
+my card keeps getting a monthly membership debit,Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_17,2821,train
+"hello, my card keeps getting a monthly membership debit",Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_17,2821,train
+please help: my card keeps getting a monthly membership debit,Subscription,project_domain_paraphrase,upgrade_synthetic,upgrade_Subscription_17,2821,train
+i want to speak with a person from customer service,General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_0,2740,train
+"hello, i want to speak with a person from customer service",General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_0,2740,train
+please help: i want to speak with a person from customer service,General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_0,2740,train
+nobody is answering the support case i opened,General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_1,2741,train
+"hello, nobody is answering the support case i opened",General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_1,2741,train
+please help: nobody is answering the support case i opened,General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_1,2741,train
+how do i get a supervisor to review a complaint,General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_2,2750,train
+"hello, how do i get a supervisor to review a complaint",General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_2,2750,train
+please help: how do i get a supervisor to review a complaint,General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_2,2750,train
+what time does the help team start work,General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_3,2751,train
+"hello, what time does the help team start work",General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_3,2751,train
+please help: what time does the help team start work,General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_3,2751,train
+is customer service open on a public holiday,General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_4,2752,train
+"hello, is customer service open on a public holiday",General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_4,2752,train
+please help: is customer service open on a public holiday,General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_4,2752,train
+where do i leave feedback about your store,General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_5,2753,train
+"hello, where do i leave feedback about your store",General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_5,2753,train
+please help: where do i leave feedback about your store,General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_5,2753,train
+i would like to complain about an unresolved case,General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_6,2754,train
+"hello, i would like to complain about an unresolved case",General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_6,2754,train
+please help: i would like to complain about an unresolved case,General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_6,2754,train
+can a human agent take over this conversation,General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_7,2755,train
+"hello, can a human agent take over this conversation",General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_7,2755,train
+please help: can a human agent take over this conversation,General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_7,2755,train
+how many business days until a support response,General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_8,2756,train
+"hello, how many business days until a support response",General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_8,2756,train
+please help: how many business days until a support response,General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_8,2756,train
+please tell me how to reach the help desk,General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_9,2757,train
+"hello, please tell me how to reach the help desk",General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_9,2757,train
+please help: please tell me how to reach the help desk,General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_9,2757,train
+i need to escalate an unanswered support thread,General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_10,2742,train
+"hello, i need to escalate an unanswered support thread",General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_10,2742,train
+please help: i need to escalate an unanswered support thread,General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_10,2742,train
+what are the customer service opening hours,General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_11,2743,train
+"hello, what are the customer service opening hours",General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_11,2743,train
+please help: what are the customer service opening hours,General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_11,2743,train
+who can review the service problem i reported,General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_12,2744,train
+"hello, who can review the service problem i reported",General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_12,2744,train
+please help: who can review the service problem i reported,General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_12,2744,train
+i want to provide feedback on a shopping experience,General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_13,2745,train
+"hello, i want to provide feedback on a shopping experience",General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_13,2745,train
+please help: i want to provide feedback on a shopping experience,General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_13,2745,train
+where is the signed in help page,General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_14,2746,train
+"hello, where is the signed in help page",General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_14,2746,train
+please help: where is the signed in help page,General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_14,2746,train
+can a supervisor consider my complaint,General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_15,2747,train
+"hello, can a supervisor consider my complaint",General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_15,2747,train
+please help: can a supervisor consider my complaint,General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_15,2747,train
+i have been waiting for customer care to reply,General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_16,2748,train
+"hello, i have been waiting for customer care to reply",General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_16,2748,train
+please help: i have been waiting for customer care to reply,General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_16,2748,train
+what is the target response time for support,General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_17,2749,train
+"hello, what is the target response time for support",General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_17,2749,train
+please help: what is the target response time for support,General Support,project_domain_paraphrase,upgrade_synthetic,upgrade_General_Support_17,2749,train

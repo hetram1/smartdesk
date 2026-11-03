@@ -1,7 +1,7 @@
 """Create a reproducible, licensed intent sample and a synthetic subscription supplement."""
+
 import hashlib
 import json
-from pathlib import Path
 
 import pandas as pd
 import requests
@@ -14,10 +14,19 @@ REVISION = "430d1a8"
 FILE = "Bitext_Sample_Customer_Support_Training_Dataset_27K_responses-v11.csv"
 RAW_SHA256 = "6f81102b0100b97b8468eb04368033a23206bf1fde9d53500d5806ec1001a434"
 CATEGORY_MAP = {
-    "ACCOUNT": "Account", "CANCEL": "Order", "CANCELLATION_FEE": "Order", "DELIVERY": "Delivery",
-    "FEEDBACK": "General Support", "INVOICE": "Payment", "ORDER": "Order",
-    "PAYMENT": "Payment", "REFUND": "Refund", "SHIPPING": "Order", "SHIPPING_ADDRESS": "Order",
-    "CONTACT": "General Support", "CONTACT_CUSTOMER_SERVICE": "General Support",
+    "ACCOUNT": "Account",
+    "CANCEL": "Order",
+    "CANCELLATION_FEE": "Order",
+    "DELIVERY": "Delivery",
+    "FEEDBACK": "General Support",
+    "INVOICE": "Payment",
+    "ORDER": "Order",
+    "PAYMENT": "Payment",
+    "REFUND": "Refund",
+    "SHIPPING": "Order",
+    "SHIPPING_ADDRESS": "Order",
+    "CONTACT": "General Support",
+    "CONTACT_CUSTOMER_SERVICE": "General Support",
 }
 PAYMENT_FAMILIES = [
     "Two charges appeared for a single checkout",
@@ -126,31 +135,60 @@ def main():
     selected["family"] = ""
     rows = selected[["text", "category", "intent", "origin", "family"]].to_dict("records")
     for i, text in enumerate(SUBSCRIPTION_FAMILIES):
-        for prefix, suffix in [("", ""), ("Hello, ", ". Can you help?"),
-                               ("Please help: ", " today"), ("I have a question: ", ", thanks")]:
-            rows.append({"text": normalize_text(prefix + text + suffix), "category": "Subscription",
-                         "intent": "manage_paid_subscription", "origin": "project_synthetic",
-                         "family": f"subscription_{i:02d}"})
+        for prefix, suffix in [
+            ("", ""),
+            ("Hello, ", ". Can you help?"),
+            ("Please help: ", " today"),
+            ("I have a question: ", ", thanks"),
+        ]:
+            rows.append(
+                {
+                    "text": normalize_text(prefix + text + suffix),
+                    "category": "Subscription",
+                    "intent": "manage_paid_subscription",
+                    "origin": "project_synthetic",
+                    "family": f"subscription_{i:02d}",
+                }
+            )
     for i, text in enumerate(PAYMENT_FAMILIES):
-        for prefix, suffix in [("", ""), ("Hello, ", ". Can you help?"),
-                               ("Please help: ", " today"), ("I have a question: ", ", thanks")]:
-            rows.append({"text": normalize_text(prefix + text + suffix), "category": "Payment",
-                         "intent": "duplicate_or_failed_payment", "origin": "project_synthetic",
-                         "family": f"payment_{i:02d}"})
+        for prefix, suffix in [
+            ("", ""),
+            ("Hello, ", ". Can you help?"),
+            ("Please help: ", " today"),
+            ("I have a question: ", ", thanks"),
+        ]:
+            rows.append(
+                {
+                    "text": normalize_text(prefix + text + suffix),
+                    "category": "Payment",
+                    "intent": "duplicate_or_failed_payment",
+                    "origin": "project_synthetic",
+                    "family": f"payment_{i:02d}",
+                }
+            )
     data = pd.DataFrame(rows).drop_duplicates("text").sample(frac=1, random_state=SEED)
     data.to_csv(ROOT / "data" / "sample_tickets.csv", index=False)
-    metadata = {"dataset": DATASET, "revision": REVISION, "license": "CDLA-Sharing-1.0",
-                "upstream_is_synthetic": True, "raw_sha256": hashlib.sha256(raw_path.read_bytes()).hexdigest(),
-                "raw_rows": len(raw), "invalid_or_duplicate_removed": removed,
-                "sample_per_intent": 160, "seed": SEED, "rows": len(data),
-                "category_mapping": CATEGORY_MAP, "intent_overrides": {"track_order": "Delivery"},
-                "counts": data.category.value_counts().to_dict(),
-                "origins": data.origin.value_counts().to_dict(),
-                "excluded": "SUBSCRIPTION/newsletter_subscription: marketing opt-in is not a paid plan",
-                "modifications": "Selected instruction/intent fields; normalized text; mapped labels; "
-                                 "sampled intents; added 240 subscription and 64 payment examples. "
-                                 "Corrected CANCEL/SHIPPING mappings and added duplicate-payment "
-                                 "phrasing after the mandatory development examples exposed coverage gaps."}
+    metadata = {
+        "dataset": DATASET,
+        "revision": REVISION,
+        "license": "CDLA-Sharing-1.0",
+        "upstream_is_synthetic": True,
+        "raw_sha256": hashlib.sha256(raw_path.read_bytes()).hexdigest(),
+        "raw_rows": len(raw),
+        "invalid_or_duplicate_removed": removed,
+        "sample_per_intent": 160,
+        "seed": SEED,
+        "rows": len(data),
+        "category_mapping": CATEGORY_MAP,
+        "intent_overrides": {"track_order": "Delivery"},
+        "counts": data.category.value_counts().to_dict(),
+        "origins": data.origin.value_counts().to_dict(),
+        "excluded": "SUBSCRIPTION/newsletter_subscription: marketing opt-in is not a paid plan",
+        "modifications": "Selected instruction/intent fields; normalized text; mapped labels; "
+        "sampled intents; added 240 subscription and 64 payment examples. "
+        "Corrected CANCEL/SHIPPING mappings and added duplicate-payment "
+        "phrasing after the mandatory development examples exposed coverage gaps.",
+    }
     (ROOT / "data" / "provenance.json").write_text(json.dumps(metadata, indent=2), "utf-8")
     print(json.dumps({"rows": len(data), "counts": metadata["counts"]}, indent=2))
 

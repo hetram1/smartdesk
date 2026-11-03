@@ -1,0 +1,40 @@
+{
+  "python": "3.12.16",
+  "torch": "2.15.0+cpu",
+  "source_snapshot": "separate ignored source copy; new virtual environments",
+  "final_python_source_and_requirements_match": true,
+  "model_weights": "Pretrained Hugging Face cache reused; no fitted classifier or FAISS index copied",
+  "train_samples": 3056,
+  "validation_samples": 893,
+  "test_samples": 893,
+  "uv_installation": {
+    "dependencies": "exact CPU PyTorch then requirements.lock; uv pip check passed",
+    "test_result": {
+      "run_date": "2026-11-03",
+      "python": "3.12.16",
+      "tests": 101,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duration_seconds": 32.787,
+      "passed": 101
+    }
+  },
+  "standard_pip_installation": {
+    "dependencies": "python -m pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu; pip install -r requirements.lock; pip check passed",
+    "test_result": {
+      "run_date": "2026-11-04",
+      "python": "3.12.16",
+      "tests": 101,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duration_seconds": 30.23,
+      "passed": 101
+    }
+  },
+  "streamlit_http_health": true,
+  "streamlit_root_http": true,
+  "test_server_stopped": true,
+  "scope": "Local Windows verification; initial pretrained downloads separately verified; not a cross-platform clean-install claim"
+}

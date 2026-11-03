@@ -1,0 +1,13 @@
+{
+  "hardware": "Intel Core i5-13450HX; 16 GB RAM; CPU-only; four Torch threads",
+  "model_load_seconds": 9.32944260000022,
+  "fresh_policy_index_seconds": 0.36975630000006277,
+  "persisted_index_load_seconds": 0.05195839999987584,
+  "passages": 23,
+  "retrieval_median_ms": 8.456349999732993,
+  "retrieval_max_ms": 10.91550000001007,
+  "extractive_response_median_ms": 19.625,
+  "extractive_response_max_ms": 25.59,
+  "queries": 10,
+  "scope": "Single local process; cached weights; no concurrency/load-testing claim"
+}

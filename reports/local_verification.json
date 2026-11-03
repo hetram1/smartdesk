@@ -1,11 +1,11 @@
 {
   "command": "python -m streamlit run app.py --server.headless=true --server.address=127.0.0.1 --server.port=<temporary port>",
-  "url": "http://127.0.0.1:58440",
+  "url": "http://127.0.0.1:65155",
   "python": "3.12.16",
   "health_ok": true,
   "root_http_ok": true,
   "process_stopped": true,
   "ollama_models_detected": [],
-  "browser_visual_check": "Unavailable: Windows browser automation stopped because it could not reliably determine the browser URL.",
+  "browser_visual_check": "This script checks HTTP only. See browser_verification.json for separate real browser checks.",
   "ui_verification": "Streamlit AppTest covers example selection, submit, source display, index rebuild, counters, clear, and empty input."
 }

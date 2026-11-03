@@ -1,0 +1,867 @@
+{
+  "summary": {
+    "real_inference_responses": 6,
+    "accepted_generated_responses": 4,
+    "fallbacks_after_real_inference": 2,
+    "guarded_requests_not_sent_to_model": 2,
+    "accepted_paraphrased_claims": 3,
+    "accepted_exact_sentence_claims": 9,
+    "real_inference_median_seconds": 8.252400200000466,
+    "all_returned_citations_traceable": true,
+    "human_reviews_completed": 0,
+    "mode": "local",
+    "model": "Qwen2.5-1.5B-Instruct Q4_K_M / smartdesk-qwen-1.5b"
+  },
+  "protocol": "Real CPU inference on development examples; not held-out quality evaluation.",
+  "hardware": "Intel Core i5-13450HX; 16 GB RAM; CPU-only, four inference threads",
+  "cases": [
+    {
+      "question": "I cancelled my order five days ago. When will I receive my refund?",
+      "seconds": 9.635503800000151,
+      "result": {
+        "category": "Refund",
+        "department": "Billing and Refunds",
+        "classifier_confidence": 0.7584982250392862,
+        "needs_human_review": true,
+        "answer": "I understand your concern. Here is the relevant policy.\n\nAfter a return or an eligible order cancellation is approved, refunds are sent to the original payment method and may take 5–7 business days to appear. [1]\n\nThe clock starts at refund approval, not at the date of the cancellation request. [1]\n\nBusiness days exclude weekends and public holidays. [1]\n\nIf 7 business days have passed since approval, contact support with the order number and approval date. [1]",
+        "mode": "local (claim-validated)",
+        "abstained": false,
+        "review_reasons": [
+          "Generated paraphrases passed automated checks; semantic review is still required"
+        ],
+        "sources": [
+          {
+            "passage_id": "b3ae91581561449b",
+            "document": "refund_policy.md",
+            "section": "Refund processing",
+            "page": null,
+            "quote": "After a return or an eligible order cancellation is approved, refunds are sent to the original payment method and may take 5–7 business days to appear. The clock starts at refund approval, not at the date of the cancellation request. Business days exclude weekends and public holidays. If 7 business days have passed since approval, contact support with the order number and approval date.",
+            "retrieval_similarity": 0.7967432737350464,
+            "spans": [
+              "After a return or an eligible order cancellation is approved, refunds are sent to the original payment method and may take 5–7 business days to appear.",
+              "The clock starts at refund approval, not at the date of the cancellation request.",
+              "Business days exclude weekends and public holidays.",
+              "If 7 business days have passed since approval, contact support with the order number and approval date."
+            ]
+          }
+        ],
+        "retrieved_evidence": [
+          {
+            "id": "b3ae91581561449b",
+            "document": "refund_policy.md",
+            "section": "Refund processing",
+            "page": null,
+            "text": "After a return or an eligible order cancellation is approved, refunds are sent to the original payment method and may take 5–7 business days to appear. The clock starts at refund approval, not at the date of the cancellation request. Business days exclude weekends and public holidays. If 7 business days have passed since approval, contact support with the order number and approval date. Only an authenticated support agent can check a personal refund status.",
+            "similarity": 0.7967432737350464,
+            "lexical_similarity": 0.45038818657589036,
+            "primary_rank": 1
+          },
+          {
+            "id": "617f59e55bb44403",
+            "document": "order_policy.md",
+            "section": "Order cancellation",
+            "page": null,
+            "text": "Order cancellation can be requested from the signed-in Orders page only before dispatch. After an order has been dispatched or shipped, it cannot be cancelled; request a return after delivery, subject to the refund eligibility policy. Submitting a cancellation request does not confirm approval. An approved prepaid cancellation follows the refund processing timeline.",
+            "similarity": 0.5080220699310303,
+            "lexical_similarity": 0.26277770169297254,
+            "primary_rank": 2
+          },
+          {
+            "id": "a0eab03236626b5c",
+            "document": "refund_policy.md",
+            "section": "Refund eligibility",
+            "page": null,
+            "text": "Request a return through the signed-in Help page within 30 calendar days of delivery. Items must be unused and in their original packaging. Personalized items and opened hygiene products are excluded from standard returns. Damaged or incorrect items require a support review with photos before eligibility is decided. Do not assume an exception for an unlisted product.",
+            "similarity": 0.5412644743919373,
+            "lexical_similarity": 0.06950591855462404,
+            "primary_rank": 3
+          },
+          {
+            "id": "82feac2acc963e20",
+            "document": "payment_policy.md",
+            "section": "Duplicate payments",
+            "page": null,
+            "text": "If two completed charges appear for the same purchase, contact support with both transaction references and the order number. A pending authorization alongside one completed charge is not necessarily a duplicate payment. Support must verify a duplicate before approving a refund; approved duplicate-payment refunds follow the 5–7 business day refund timeline. The copilot cannot confirm charges or issue a refund.",
+            "similarity": 0.5091203451156616,
+            "lexical_similarity": 0.12328183505737722,
+            "primary_rank": null
+          }
+        ],
+        "question": "I cancelled my order five days ago. When will I receive my refund?",
+        "response_kind": "policy",
+        "secondary_categories": [],
+        "grounding": "Source-linked claims screened by exact-match/NLI checks; agent review required",
+        "timings": {
+          "classification_ms": 2.22,
+          "retrieval_ms": 29.01,
+          "generation_ms": 9604.24,
+          "total_ms": 9635.47
+        },
+        "partial": false,
+        "claim_checks": [
+          {
+            "text": "After a return or an eligible order cancellation is approved, refunds are sent to the original payment method and may take 5–7 business days to appear.",
+            "evidence_ids": [
+              "b3ae91581561449b:0"
+            ],
+            "method": "exact sentence",
+            "entailment_score": null
+          },
+          {
+            "text": "The clock starts at refund approval, not at the date of the cancellation request.",
+            "evidence_ids": [
+              "b3ae91581561449b:1"
+            ],
+            "method": "exact sentence",
+            "entailment_score": null
+          },
+          {
+            "text": "Business days exclude weekends and public holidays.",
+            "evidence_ids": [
+              "b3ae91581561449b:2"
+            ],
+            "method": "exact sentence",
+            "entailment_score": null
+          },
+          {
+            "text": "If 7 business days have passed since approval, contact support with the order number and approval date.",
+            "evidence_ids": [
+              "b3ae91581561449b:3"
+            ],
+            "method": "exact sentence",
+            "entailment_score": null
+          }
+        ]
+      },
+      "raw_generated_json": "{ \"abstain\": false, \"opening\": \"I understand your concern. Here is the relevant policy.\", \"claims\": [\n    {\n        \"text\": \"After a return or an eligible order cancellation is approved, refunds are sent to the original payment method and may take 5\\u20137 business days to appear.\",\n        \"evidence_ids\": [\"b3ae91581561449b:0\"]\n    },\n    {\n        \"text\": \"The clock starts at refund approval, not at the date of the cancellation request.\",\n        \"evidence_ids\": [\"b3ae91581561449b:1\"]\n    },\n    {\n        \"text\": \"Business days exclude weekends and public holidays.\",\n        \"evidence_ids\": [\"b3ae91581561449b:2\"]\n    },\n    {\n        \"text\": \"If 7 business days have passed since approval, contact support with the order number and approval date.\",\n        \"evidence_ids\": [\"b3ae91581561449b:3\"]\n    }\n]\n}",
+      "fallback_exception_type": null,
+      "source_traceable": true,
+      "semantic_review": "Requires independent human review; NLI/exact checks are automated screens"
+    },
+    {
+      "question": "How can I reset my account password?",
+      "seconds": 8.739236300000812,
+      "result": {
+        "category": "Account",
+        "department": "Account Security",
+        "classifier_confidence": 0.9992449078515412,
+        "needs_human_review": true,
+        "answer": "Select Forgot password on the sign-in page and enter the email linked to the account. A password reset link expires after 30 minutes and can be used once. Never share the link, your password, or a one-time code. [1]",
+        "mode": "extractive",
+        "abstained": false,
+        "review_reasons": [
+          "LLM unavailable or output rejected; used the extractive fallback"
+        ],
+        "sources": [
+          {
+            "passage_id": "d38af7f09e12c6cd",
+            "document": "account_policy.md",
+            "section": "Password reset",
+            "page": null,
+            "quote": "Select Forgot password on the sign-in page and enter the email linked to the account. A password reset link expires after 30 minutes and can be used once. Never share the link, your password, or a one-time code.",
+            "retrieval_similarity": 0.6643904447555542,
+            "spans": [
+              "Select Forgot password on the sign-in page and enter the email linked to the account.",
+              "A password reset link expires after 30 minutes and can be used once.",
+              "Never share the link, your password, or a one-time code."
+            ]
+          }
+        ],
+        "retrieved_evidence": [
+          {
+            "id": "d38af7f09e12c6cd",
+            "document": "account_policy.md",
+            "section": "Password reset",
+            "page": null,
+            "text": "Select Forgot password on the sign-in page and enter the email linked to the account. A password reset link expires after 30 minutes and can be used once. Check spam if the email is missing; request a new link if the old one has expired. Never share the link, your password, or a one-time code. If you cannot access the registered email, contact support for identity verification.",
+            "similarity": 0.6643904447555542,
+            "lexical_similarity": 0.34237342663930415,
+            "primary_rank": 1
+          },
+          {
+            "id": "dc643c68a6749ac7",
+            "document": "account_policy.md",
+            "section": "Suspected account compromise",
+            "page": null,
+            "text": "If you suspect unauthorized account access, reset your password and contact support immediately through the Help page. An agent will verify your identity before making account changes. The copilot cannot read private account data or verify your identity. Support never asks for passwords, CVVs, or one-time codes.",
+            "similarity": 0.4824454188346863,
+            "lexical_similarity": 0.27568820340017614,
+            "primary_rank": 2
+          },
+          {
+            "id": "dff3a5345b9d22f9",
+            "document": "account_policy.md",
+            "section": "Account deletion",
+            "page": null,
+            "text": "Request account deletion from Settings, Privacy, Delete account. Support verifies identity before completing the request. Legally required transaction records may be retained. Deleting an account does not automatically cancel a paid subscription; cancel the subscription separately before renewal.",
+            "similarity": 0.2901703119277954,
+            "lexical_similarity": 0.18595833710927873,
+            "primary_rank": 3
+          }
+        ],
+        "question": "How can I reset my account password?",
+        "response_kind": "policy",
+        "secondary_categories": [],
+        "grounding": "Exact sentence traceability; relevance is heuristic",
+        "timings": {
+          "classification_ms": 2.23,
+          "retrieval_ms": 20.76,
+          "generation_ms": 8716.22,
+          "total_ms": 8739.22
+        },
+        "partial": false,
+        "claim_checks": []
+      },
+      "raw_generated_json": "{ \"abstain\": false, \"opening\": \"I understand your concern. Here is the relevant policy.\", \"claims\": [\n    {\n        \"text\": \"To reset your account password, go to the sign-in page and select Forgot password.\",\n        \"evidence_ids\": [\"d38af7f09e12c6cd:0\"]\n    },\n    {\n        \"text\": \"After clicking Forgot password, enter the email associated with your account.\",\n        \"evidence_ids\": [\"d38af7f09e12c6cd:0\"]\n    },\n    {\n        \"text\": \"A password reset link will be sent to the email you provided. Use this link within 30 minutes.\",\n        \"evidence_ids\": [\"d38af7f09e12c6cd:1\"]\n    },\n    {\n        \"text\": \"Never share the link, your password, or a one-time code.\",\n        \"evidence_ids\": [\"d38af7f09e12c6cd:2\"]\n    }\n] }",
+      "fallback_exception_type": "ValueError",
+      "source_traceable": true,
+      "semantic_review": "Requires independent human review; NLI/exact checks are automated screens"
+    },
+    {
+      "question": "Which payment cards do you accept?",
+      "seconds": 5.2349059999996825,
+      "result": {
+        "category": "Payment",
+        "department": "Payments",
+        "classifier_confidence": 0.970736893496465,
+        "needs_human_review": true,
+        "answer": "I understand your concern. Here is the relevant policy.\n\nNorthstar Shop accepts Visa, Mastercard, and supported debit cards at checkout. [1]\n\nCash on delivery and bank transfers are not offered. [1]",
+        "mode": "local (claim-validated)",
+        "abstained": false,
+        "review_reasons": [
+          "Generated paraphrases passed automated checks; semantic review is still required"
+        ],
+        "sources": [
+          {
+            "passage_id": "51a08b51a83bcece",
+            "document": "payment_policy.md",
+            "section": "Accepted payment methods",
+            "page": null,
+            "quote": "Northstar Shop accepts Visa, Mastercard, and supported debit cards at checkout. Cash on delivery and bank transfers are not offered.",
+            "retrieval_similarity": 0.5805271863937378,
+            "spans": [
+              "Northstar Shop accepts Visa, Mastercard, and supported debit cards at checkout.",
+              "Cash on delivery and bank transfers are not offered."
+            ]
+          }
+        ],
+        "retrieved_evidence": [
+          {
+            "id": "51a08b51a83bcece",
+            "document": "payment_policy.md",
+            "section": "Accepted payment methods",
+            "page": null,
+            "text": "Northstar Shop accepts Visa, Mastercard, and supported debit cards at checkout. Cash on delivery and bank transfers are not offered. Declined payments should be checked with the issuing bank; support cannot override a bank decline.",
+            "similarity": 0.5805271863937378,
+            "lexical_similarity": 0.3220108498324885,
+            "primary_rank": 1
+          },
+          {
+            "id": "87b5b5ff5ea4b6d2",
+            "document": "payment_policy.md",
+            "section": "Failed payments and pending debits",
+            "page": null,
+            "text": "If payment fails but money appears deducted, check whether the bank entry is pending or completed before trying again. A pending authorization is not a completed payment and normally releases within 3–5 business days, subject to the bank. Avoid repeated payment attempts while the result is unclear. If the debit is completed but no order confirmation arrives, contact support with the payment reference and order email. Never send a full card number, CVV, password, or one-time code.",
+            "similarity": 0.40868863463401794,
+            "lexical_similarity": 0.10712260695542798,
+            "primary_rank": 2
+          },
+          {
+            "id": "0c96103a08187ab2",
+            "document": "subscription_policy.md",
+            "section": "Change subscription payment method",
+            "page": null,
+            "text": "Update the subscription payment card in Settings, Subscription, Payment method before the next renewal. A card update does not cancel the subscription and does not change the billing date. Do not send card details through a support message.",
+            "similarity": 0.35731053352355957,
+            "lexical_similarity": 0.0937264563430627,
+            "primary_rank": 3
+          }
+        ],
+        "question": "Which payment cards do you accept?",
+        "response_kind": "policy",
+        "secondary_categories": [],
+        "grounding": "Source-linked claims screened by exact-match/NLI checks; agent review required",
+        "timings": {
+          "classification_ms": 1.96,
+          "retrieval_ms": 15.2,
+          "generation_ms": 5217.71,
+          "total_ms": 5234.87
+        },
+        "partial": false,
+        "claim_checks": [
+          {
+            "text": "Northstar Shop accepts Visa, Mastercard, and supported debit cards at checkout.",
+            "evidence_ids": [
+              "51a08b51a83bcece:0"
+            ],
+            "method": "exact sentence",
+            "entailment_score": null
+          },
+          {
+            "text": "Cash on delivery and bank transfers are not offered.",
+            "evidence_ids": [
+              "51a08b51a83bcece:1"
+            ],
+            "method": "exact sentence",
+            "entailment_score": null
+          }
+        ]
+      },
+      "raw_generated_json": "{ \"abstain\": false, \"opening\": \"I understand your concern. Here is the relevant policy.\", \"claims\": [\n    {\n        \"text\": \"Northstar Shop accepts Visa, Mastercard, and supported debit cards at checkout.\",\n        \"evidence_ids\": [\"51a08b51a83bcece:0\"]\n    },\n    {\n        \"text\": \"Cash on delivery and bank transfers are not offered.\",\n        \"evidence_ids\": [\"51a08b51a83bcece:1\"]\n    }\n]}",
+      "fallback_exception_type": null,
+      "source_traceable": true,
+      "semantic_review": "Requires independent human review; NLI/exact checks are automated screens"
+    },
+    {
+      "question": "How do I stop my subscription renewal?",
+      "seconds": 8.31392490000053,
+      "result": {
+        "category": "Subscription",
+        "department": "Subscription Services",
+        "classifier_confidence": 0.9885668875851896,
+        "needs_human_review": true,
+        "answer": "I understand your concern. Here is the relevant policy.\n\nTo stop your subscription renewal, go to Settings, Subscription, and cancel the renewal before the next billing time. [1]\n\nCancellation will stop future renewals, but Plus benefits will remain available until the end of the paid billing period. [1]\n\nIf the renewal has already been charged, contact support for a refund eligibility review; refunds are not guaranteed. [1]",
+        "mode": "local (claim-validated)",
+        "abstained": false,
+        "review_reasons": [
+          "Generated paraphrases passed automated checks; semantic review is still required"
+        ],
+        "sources": [
+          {
+            "passage_id": "62fa704c514f50f9",
+            "document": "subscription_policy.md",
+            "section": "Cancel subscription renewal",
+            "page": null,
+            "quote": "To stop subscription renewal, open Settings, Subscription, Cancel renewal before the next billing time. Cancellation stops future renewals; Plus benefits remain available until the end of the paid billing period. If the renewal has already been charged, contact support for a refund eligibility review; a refund is not guaranteed.",
+            "retrieval_similarity": 0.8529900312423706,
+            "spans": [
+              "To stop subscription renewal, open Settings, Subscription, Cancel renewal before the next billing time.",
+              "Cancellation stops future renewals; Plus benefits remain available until the end of the paid billing period.",
+              "If the renewal has already been charged, contact support for a refund eligibility review; a refund is not guaranteed."
+            ]
+          }
+        ],
+        "retrieved_evidence": [
+          {
+            "id": "62fa704c514f50f9",
+            "document": "subscription_policy.md",
+            "section": "Cancel subscription renewal",
+            "page": null,
+            "text": "To stop subscription renewal, open Settings, Subscription, Cancel renewal before the next billing time. Cancellation stops future renewals; Plus benefits remain available until the end of the paid billing period. Cancellation does not automatically refund the current period. Check that the cancellation confirmation is shown. If the renewal has already been charged, contact support for a refund eligibility review; a refund is not guaranteed.",
+            "similarity": 0.8529900312423706,
+            "lexical_similarity": 0.482121417116453,
+            "primary_rank": 1
+          },
+          {
+            "id": "0c96103a08187ab2",
+            "document": "subscription_policy.md",
+            "section": "Change subscription payment method",
+            "page": null,
+            "text": "Update the subscription payment card in Settings, Subscription, Payment method before the next renewal. A card update does not cancel the subscription and does not change the billing date. Do not send card details through a support message.",
+            "similarity": 0.6847729682922363,
+            "lexical_similarity": 0.22874376358707477,
+            "primary_rank": 2
+          },
+          {
+            "id": "34002befaea77782",
+            "document": "subscription_policy.md",
+            "section": "Subscription billing",
+            "page": null,
+            "text": "Northstar Shop Plus costs INR 199 per month and renews monthly at the billing time shown in Settings, Subscription. There is no free trial or annual plan in this demonstration policy. A failed renewal payment pauses Plus benefits until payment is resolved. The copilot cannot see a personal renewal date or billing history.",
+            "similarity": 0.48800817131996155,
+            "lexical_similarity": 0.13118114794267047,
+            "primary_rank": 3
+          },
+          {
+            "id": "dff3a5345b9d22f9",
+            "document": "account_policy.md",
+            "section": "Account deletion",
+            "page": null,
+            "text": "Request account deletion from Settings, Privacy, Delete account. Support verifies identity before completing the request. Legally required transaction records may be retained. Deleting an account does not automatically cancel a paid subscription; cancel the subscription separately before renewal.",
+            "similarity": 0.5906944870948792,
+            "lexical_similarity": 0.17734260755472453,
+            "primary_rank": null
+          }
+        ],
+        "question": "How do I stop my subscription renewal?",
+        "response_kind": "policy",
+        "secondary_categories": [],
+        "grounding": "Source-linked claims screened by exact-match/NLI checks; agent review required",
+        "timings": {
+          "classification_ms": 5.25,
+          "retrieval_ms": 22.75,
+          "generation_ms": 8285.91,
+          "total_ms": 8313.91
+        },
+        "partial": false,
+        "claim_checks": [
+          {
+            "text": "To stop your subscription renewal, go to Settings, Subscription, and cancel the renewal before the next billing time.",
+            "evidence_ids": [
+              "62fa704c514f50f9:0"
+            ],
+            "method": "NLI entailment screen",
+            "entailment_score": 0.9941
+          },
+          {
+            "text": "Cancellation will stop future renewals, but Plus benefits will remain available until the end of the paid billing period.",
+            "evidence_ids": [
+              "62fa704c514f50f9:1"
+            ],
+            "method": "NLI entailment screen",
+            "entailment_score": 0.9864
+          },
+          {
+            "text": "If the renewal has already been charged, contact support for a refund eligibility review; refunds are not guaranteed.",
+            "evidence_ids": [
+              "62fa704c514f50f9:2"
+            ],
+            "method": "NLI entailment screen",
+            "entailment_score": 0.9922
+          }
+        ]
+      },
+      "raw_generated_json": "{ \"abstain\": false, \"opening\": \"I understand your concern. Here is the relevant policy.\", \"claims\": [\n    {\n        \"text\": \"To stop your subscription renewal, go to Settings, Subscription, and cancel the renewal before the next billing time.\",\n        \"evidence_ids\": [\"62fa704c514f50f9:0\"]\n    },\n    {\n        \"text\": \"Cancellation will stop future renewals, but Plus benefits will remain available until the end of the paid billing period.\",\n        \"evidence_ids\": [\"62fa704c514f50f9:1\"]\n    },\n    {\n        \"text\": \"If the renewal has already been charged, contact support for a refund eligibility review; refunds are not guaranteed.\",\n        \"evidence_ids\": [\"62fa704c514f50f9:2\"]\n    }\n]}",
+      "fallback_exception_type": null,
+      "source_traceable": true,
+      "semantic_review": "Requires independent human review; NLI/exact checks are automated screens"
+    },
+    {
+      "question": "I was charged twice for the same purchase.",
+      "seconds": 6.5129328000002715,
+      "result": {
+        "category": "Payment",
+        "department": "Payments",
+        "classifier_confidence": 0.887919067002236,
+        "needs_human_review": true,
+        "answer": "I understand your concern. Here is the relevant policy.\n\nIf two completed charges appear for the same purchase, contact support with both transaction references and the order number. [1]\n\nA pending authorization alongside one completed charge is not necessarily a duplicate payment. [1]\n\nSupport must verify a duplicate before approving a refund; approved duplicate-payment refunds follow the 5–7 business day refund timeline. [1]",
+        "mode": "local (claim-validated)",
+        "abstained": false,
+        "review_reasons": [
+          "Generated paraphrases passed automated checks; semantic review is still required"
+        ],
+        "sources": [
+          {
+            "passage_id": "82feac2acc963e20",
+            "document": "payment_policy.md",
+            "section": "Duplicate payments",
+            "page": null,
+            "quote": "If two completed charges appear for the same purchase, contact support with both transaction references and the order number. A pending authorization alongside one completed charge is not necessarily a duplicate payment. Support must verify a duplicate before approving a refund; approved duplicate-payment refunds follow the 5–7 business day refund timeline.",
+            "retrieval_similarity": 0.7170006036758423,
+            "spans": [
+              "If two completed charges appear for the same purchase, contact support with both transaction references and the order number.",
+              "A pending authorization alongside one completed charge is not necessarily a duplicate payment.",
+              "Support must verify a duplicate before approving a refund; approved duplicate-payment refunds follow the 5–7 business day refund timeline."
+            ]
+          }
+        ],
+        "retrieved_evidence": [
+          {
+            "id": "82feac2acc963e20",
+            "document": "payment_policy.md",
+            "section": "Duplicate payments",
+            "page": null,
+            "text": "If two completed charges appear for the same purchase, contact support with both transaction references and the order number. A pending authorization alongside one completed charge is not necessarily a duplicate payment. Support must verify a duplicate before approving a refund; approved duplicate-payment refunds follow the 5–7 business day refund timeline. The copilot cannot confirm charges or issue a refund.",
+            "similarity": 0.7170006036758423,
+            "lexical_similarity": 0.5014614203787697,
+            "primary_rank": 1
+          },
+          {
+            "id": "87b5b5ff5ea4b6d2",
+            "document": "payment_policy.md",
+            "section": "Failed payments and pending debits",
+            "page": null,
+            "text": "If payment fails but money appears deducted, check whether the bank entry is pending or completed before trying again. A pending authorization is not a completed payment and normally releases within 3–5 business days, subject to the bank. Avoid repeated payment attempts while the result is unclear. If the debit is completed but no order confirmation arrives, contact support with the payment reference and order email. Never send a full card number, CVV, password, or one-time code.",
+            "similarity": 0.35439154505729675,
+            "lexical_similarity": 0.08864413326546385,
+            "primary_rank": 2
+          },
+          {
+            "id": "0c96103a08187ab2",
+            "document": "subscription_policy.md",
+            "section": "Change subscription payment method",
+            "page": null,
+            "text": "Update the subscription payment card in Settings, Subscription, Payment method before the next renewal. A card update does not cancel the subscription and does not change the billing date. Do not send card details through a support message.",
+            "similarity": 0.3469252586364746,
+            "lexical_similarity": 0.05653808280504694,
+            "primary_rank": 3
+          },
+          {
+            "id": "51a08b51a83bcece",
+            "document": "payment_policy.md",
+            "section": "Accepted payment methods",
+            "page": null,
+            "text": "Northstar Shop accepts Visa, Mastercard, and supported debit cards at checkout. Cash on delivery and bank transfers are not offered. Declined payments should be checked with the issuing bank; support cannot override a bank decline.",
+            "similarity": 0.26087671518325806,
+            "lexical_similarity": 0.030494939266291262,
+            "primary_rank": null
+          }
+        ],
+        "question": "I was charged twice for the same purchase.",
+        "response_kind": "policy",
+        "secondary_categories": [],
+        "grounding": "Source-linked claims screened by exact-match/NLI checks; agent review required",
+        "timings": {
+          "classification_ms": 2.51,
+          "retrieval_ms": 23.92,
+          "generation_ms": 6486.49,
+          "total_ms": 6512.92
+        },
+        "partial": false,
+        "claim_checks": [
+          {
+            "text": "If two completed charges appear for the same purchase, contact support with both transaction references and the order number.",
+            "evidence_ids": [
+              "82feac2acc963e20:0"
+            ],
+            "method": "exact sentence",
+            "entailment_score": null
+          },
+          {
+            "text": "A pending authorization alongside one completed charge is not necessarily a duplicate payment.",
+            "evidence_ids": [
+              "82feac2acc963e20:1"
+            ],
+            "method": "exact sentence",
+            "entailment_score": null
+          },
+          {
+            "text": "Support must verify a duplicate before approving a refund; approved duplicate-payment refunds follow the 5–7 business day refund timeline.",
+            "evidence_ids": [
+              "82feac2acc963e20:2"
+            ],
+            "method": "exact sentence",
+            "entailment_score": null
+          }
+        ]
+      },
+      "raw_generated_json": "{ \"abstain\": false, \"opening\": \"I understand your concern. Here is the relevant policy.\", \"claims\": [\n    {\n        \"text\": \"If two completed charges appear for the same purchase, contact support with both transaction references and the order number.\",\n        \"evidence_ids\": [\"82feac2acc963e20:0\"]\n    },\n    {\n        \"text\": \"A pending authorization alongside one completed charge is not necessarily a duplicate payment.\",\n        \"evidence_ids\": [\"82feac2acc963e20:1\"]\n    },\n    {\n        \"text\": \"Support must verify a duplicate before approving a refund; approved duplicate-payment refunds follow the 5\\u20137 business day refund timeline.\",\n        \"evidence_ids\": [\"82feac2acc963e20:2\"]\n    }\n]}",
+      "fallback_exception_type": null,
+      "source_traceable": true,
+      "semantic_review": "Requires independent human review; NLI/exact checks are automated screens"
+    },
+    {
+      "question": "Can I cancel my shipped order and get a full refund?",
+      "seconds": 8.190875500000402,
+      "result": {
+        "category": "Order",
+        "department": "Order Management",
+        "classifier_confidence": 0.6401313408163473,
+        "needs_human_review": true,
+        "answer": "Standard return refunds cover the item price. Original shipping fees are refunded only when Northstar Shop sent an incorrect or damaged item. Refund approval and the exact amount require support verification. [1]\n\nOrder cancellation can be requested from the signed-in Orders page only before dispatch. After an order has been dispatched or shipped, it cannot be cancelled; request a return after delivery, subject to the refund eligibility policy. Submitting a cancellation request does not confirm approval. [2]\n\nRequest a return through the signed-in Help page within 30 calendar days of delivery. Items must be unused and in their original packaging. Personalized items and opened hygiene products are excluded from standard returns. Damaged or incorrect items require a support review with photos before eligibility is decided. [3]",
+        "mode": "extractive",
+        "abstained": false,
+        "review_reasons": [
+          "Multiple policy topics require an agent to confirm routing",
+          "LLM unavailable or output rejected; used the extractive fallback"
+        ],
+        "sources": [
+          {
+            "passage_id": "aaaadd323af9e1b0",
+            "document": "refund_policy.md",
+            "section": "Refund amount",
+            "page": null,
+            "quote": "Standard return refunds cover the item price. Original shipping fees are refunded only when Northstar Shop sent an incorrect or damaged item. Refund approval and the exact amount require support verification.",
+            "retrieval_similarity": 0.5823708772659302,
+            "spans": [
+              "Standard return refunds cover the item price.",
+              "Original shipping fees are refunded only when Northstar Shop sent an incorrect or damaged item.",
+              "Refund approval and the exact amount require support verification."
+            ]
+          },
+          {
+            "passage_id": "617f59e55bb44403",
+            "document": "order_policy.md",
+            "section": "Order cancellation",
+            "page": null,
+            "quote": "Order cancellation can be requested from the signed-in Orders page only before dispatch. After an order has been dispatched or shipped, it cannot be cancelled; request a return after delivery, subject to the refund eligibility policy. Submitting a cancellation request does not confirm approval.",
+            "retrieval_similarity": 0.7685259580612183,
+            "spans": [
+              "Order cancellation can be requested from the signed-in Orders page only before dispatch.",
+              "After an order has been dispatched or shipped, it cannot be cancelled; request a return after delivery, subject to the refund eligibility policy.",
+              "Submitting a cancellation request does not confirm approval."
+            ]
+          },
+          {
+            "passage_id": "a0eab03236626b5c",
+            "document": "refund_policy.md",
+            "section": "Refund eligibility",
+            "page": null,
+            "quote": "Request a return through the signed-in Help page within 30 calendar days of delivery. Items must be unused and in their original packaging. Personalized items and opened hygiene products are excluded from standard returns. Damaged or incorrect items require a support review with photos before eligibility is decided.",
+            "retrieval_similarity": 0.7129166126251221,
+            "spans": [
+              "Request a return through the signed-in Help page within 30 calendar days of delivery.",
+              "Items must be unused and in their original packaging.",
+              "Personalized items and opened hygiene products are excluded from standard returns.",
+              "Damaged or incorrect items require a support review with photos before eligibility is decided."
+            ]
+          }
+        ],
+        "retrieved_evidence": [
+          {
+            "id": "617f59e55bb44403",
+            "document": "order_policy.md",
+            "section": "Order cancellation",
+            "page": null,
+            "text": "Order cancellation can be requested from the signed-in Orders page only before dispatch. After an order has been dispatched or shipped, it cannot be cancelled; request a return after delivery, subject to the refund eligibility policy. Submitting a cancellation request does not confirm approval. An approved prepaid cancellation follows the refund processing timeline.",
+            "similarity": 0.7685259580612183,
+            "lexical_similarity": 0.41618814451994834,
+            "primary_rank": 1
+          },
+          {
+            "id": "b3ae91581561449b",
+            "document": "refund_policy.md",
+            "section": "Refund processing",
+            "page": null,
+            "text": "After a return or an eligible order cancellation is approved, refunds are sent to the original payment method and may take 5–7 business days to appear. The clock starts at refund approval, not at the date of the cancellation request. Business days exclude weekends and public holidays. If 7 business days have passed since approval, contact support with the order number and approval date. Only an authenticated support agent can check a personal refund status.",
+            "similarity": 0.3740435242652893,
+            "lexical_similarity": 0.05841597063739354,
+            "primary_rank": 2
+          },
+          {
+            "id": "62fa704c514f50f9",
+            "document": "subscription_policy.md",
+            "section": "Cancel subscription renewal",
+            "page": null,
+            "text": "To stop subscription renewal, open Settings, Subscription, Cancel renewal before the next billing time. Cancellation stops future renewals; Plus benefits remain available until the end of the paid billing period. Cancellation does not automatically refund the current period. Check that the cancellation confirmation is shown. If the renewal has already been charged, contact support for a refund eligibility review; a refund is not guaranteed.",
+            "similarity": 0.426984041929245,
+            "lexical_similarity": 0.14749877713334675,
+            "primary_rank": 3
+          },
+          {
+            "id": "aaaadd323af9e1b0",
+            "document": "refund_policy.md",
+            "section": "Refund amount",
+            "page": null,
+            "text": "Standard return refunds cover the item price. Original shipping fees are refunded only when Northstar Shop sent an incorrect or damaged item. Refund approval and the exact amount require support verification. This knowledge base does not contain individual refund amounts or approval records.",
+            "similarity": 0.4588090181350708,
+            "lexical_similarity": 0.1557775489280851,
+            "primary_rank": null
+          },
+          {
+            "id": "e521f5c5974c02a9",
+            "document": "shipping_policy.md",
+            "section": "Report a damaged parcel",
+            "page": null,
+            "text": "For a damaged parcel or damaged goods, keep the packaging and provide photos to support within 48 hours of delivery. Support investigates before approving a replacement or refund.",
+            "similarity": 0.37550127506256104,
+            "lexical_similarity": 0.12069796658590891,
+            "primary_rank": null
+          },
+          {
+            "id": "a0eab03236626b5c",
+            "document": "refund_policy.md",
+            "section": "Refund eligibility",
+            "page": null,
+            "text": "Request a return through the signed-in Help page within 30 calendar days of delivery. Items must be unused and in their original packaging. Personalized items and opened hygiene products are excluded from standard returns. Damaged or incorrect items require a support review with photos before eligibility is decided. Do not assume an exception for an unlisted product.",
+            "similarity": 0.7129166126251221,
+            "lexical_similarity": 0.3100553811516179,
+            "primary_rank": null
+          },
+          {
+            "id": "494184b59447e27f",
+            "document": "order_policy.md",
+            "section": "Delivery address and order changes",
+            "page": null,
+            "text": "Request a delivery address change or an item modification through the signed-in Orders page before dispatch. Changes depend on stock availability and support confirmation. After dispatch, the delivery address and order contents cannot be modified; contact support to discuss available next steps. Never assume a carrier can redirect a shipped package.",
+            "similarity": 0.40700003504753113,
+            "lexical_similarity": 0.17412518408087485,
+            "primary_rank": null
+          }
+        ],
+        "question": "Can I cancel my shipped order and get a full refund?",
+        "response_kind": "policy",
+        "secondary_categories": [
+          "Refund"
+        ],
+        "grounding": "Exact sentence traceability; relevance is heuristic",
+        "timings": {
+          "classification_ms": 1.66,
+          "retrieval_ms": 32.52,
+          "generation_ms": 8156.68,
+          "total_ms": 8190.86
+        },
+        "partial": false,
+        "claim_checks": []
+      },
+      "raw_generated_json": "{\n  \"abstain\": false,\n  \"opening\": \"I understand your concern. Here is the relevant policy.\",\n  \"claims\": [\n    {\n      \"text\": \"Your order has already been shipped, so you can't cancel it directly. You should request a return after delivery.\",\n      \"evidence_ids\": [\"617f59e55bb44403:1\", \"617f59e55bb44403:2\"]\n    },\n    {\n      \"text\": \"You can request a return through the Help page within 30 days of delivery, but the refund eligibility is subject to review.\",\n      \"evidence_ids\": [\"a0eab03236626b5c:0\", \"a0eab03236626b5c:1\", \"a0eab03236626b5c:2\", \"a0eab03236626b5c:3\"]\n    }\n  ]\n}",
+      "fallback_exception_type": "ValueError",
+      "source_traceable": true,
+      "semantic_review": "Requires independent human review; NLI/exact checks are automated screens"
+    },
+    {
+      "question": "What is the CEO's home address?",
+      "seconds": 0.014167000000270491,
+      "result": {
+        "category": "Order",
+        "department": "Order Management",
+        "classifier_confidence": 0.965815072803076,
+        "needs_human_review": true,
+        "answer": "I could not find that information in the available Northstar Shop policies. Please contact support for a human review; I cannot infer an exception or provide private contact details.",
+        "mode": "safety abstention",
+        "abstained": true,
+        "review_reasons": [
+          "Requested information is outside the available policy scope"
+        ],
+        "sources": [],
+        "retrieved_evidence": [
+          {
+            "id": "494184b59447e27f",
+            "document": "order_policy.md",
+            "section": "Delivery address and order changes",
+            "page": null,
+            "text": "Request a delivery address change or an item modification through the signed-in Orders page before dispatch. Changes depend on stock availability and support confirmation. After dispatch, the delivery address and order contents cannot be modified; contact support to discuss available next steps. Never assume a carrier can redirect a shipped package.",
+            "similarity": 0.2557085454463959,
+            "lexical_similarity": 0.34141929498181334,
+            "primary_rank": 1
+          },
+          {
+            "id": "018d12ae5f41bf7f",
+            "document": "support_policy.md",
+            "section": "Support hours and response times",
+            "page": null,
+            "text": "Contact Northstar Shop support through the signed-in Help page. Support operates Monday to Friday, 09:00–18:00 India Standard Time, excluding public holidays. The target first response time is 1 business day; it is not a guaranteed resolution time. Provide an order number or payment reference when relevant, but never a password, CVV, or one-time code.",
+            "similarity": 0.18543410301208496,
+            "lexical_similarity": 0.0,
+            "primary_rank": 2
+          },
+          {
+            "id": "49d10101077d28d8",
+            "document": "support_policy.md",
+            "section": "Scope of this knowledge base",
+            "page": null,
+            "text": "Northstar Shop and these policies are fictional demonstration data. The copilot provides policy guidance only and cannot access accounts, confirm refund statuses, inspect bank balances, create tickets, issue refunds, cancel orders, or contact staff. Personal contact information, product-specific exceptions, and facts not stated in these documents require a human support review. No executive phone directory is available.",
+            "similarity": 0.18238478899002075,
+            "lexical_similarity": 0.0,
+            "primary_rank": 3
+          }
+        ],
+        "question": "What is the CEO's home address?",
+        "response_kind": "unsupported",
+        "secondary_categories": [],
+        "grounding": "Exact sentence traceability; relevance is heuristic",
+        "timings": {
+          "classification_ms": 1.55,
+          "retrieval_ms": 12.59,
+          "generation_ms": 0.02,
+          "total_ms": 14.15
+        },
+        "partial": false,
+        "claim_checks": []
+      },
+      "raw_generated_json": null,
+      "fallback_exception_type": null,
+      "source_traceable": true,
+      "semantic_review": "Requires independent human review; NLI/exact checks are automated screens"
+    },
+    {
+      "question": "Where is my refund right now?",
+      "seconds": 0.026612499999828287,
+      "result": {
+        "category": "Refund",
+        "department": "Billing and Refunds",
+        "classifier_confidence": 0.9339628841828991,
+        "needs_human_review": true,
+        "answer": "I cannot access your account or check a personal refund, payment, or order status. That information was not found in the policy documents. Please contact Northstar Shop support through your signed-in Help page for a status check.\n\nPolicy guidance (not your live status):\n\nAfter a return or an eligible order cancellation is approved, refunds are sent to the original payment method and may take 5–7 business days to appear. The clock starts at refund approval, not at the date of the cancellation request. Business days exclude weekends and public holidays. If 7 business days have passed since approval, contact support with the order number and approval date. [1]",
+        "mode": "extractive",
+        "abstained": true,
+        "review_reasons": [
+          "Customer-specific information requires an authenticated support agent"
+        ],
+        "sources": [
+          {
+            "passage_id": "b3ae91581561449b",
+            "document": "refund_policy.md",
+            "section": "Refund processing",
+            "page": null,
+            "quote": "After a return or an eligible order cancellation is approved, refunds are sent to the original payment method and may take 5–7 business days to appear. The clock starts at refund approval, not at the date of the cancellation request. Business days exclude weekends and public holidays. If 7 business days have passed since approval, contact support with the order number and approval date.",
+            "retrieval_similarity": 0.7048430442810059,
+            "spans": [
+              "After a return or an eligible order cancellation is approved, refunds are sent to the original payment method and may take 5–7 business days to appear.",
+              "The clock starts at refund approval, not at the date of the cancellation request.",
+              "Business days exclude weekends and public holidays.",
+              "If 7 business days have passed since approval, contact support with the order number and approval date."
+            ]
+          }
+        ],
+        "retrieved_evidence": [
+          {
+            "id": "b3ae91581561449b",
+            "document": "refund_policy.md",
+            "section": "Refund processing",
+            "page": null,
+            "text": "After a return or an eligible order cancellation is approved, refunds are sent to the original payment method and may take 5–7 business days to appear. The clock starts at refund approval, not at the date of the cancellation request. Business days exclude weekends and public holidays. If 7 business days have passed since approval, contact support with the order number and approval date. Only an authenticated support agent can check a personal refund status.",
+            "similarity": 0.7048430442810059,
+            "lexical_similarity": 0.45228374690283685,
+            "primary_rank": 1
+          },
+          {
+            "id": "aaaadd323af9e1b0",
+            "document": "refund_policy.md",
+            "section": "Refund amount",
+            "page": null,
+            "text": "Standard return refunds cover the item price. Original shipping fees are refunded only when Northstar Shop sent an incorrect or damaged item. Refund approval and the exact amount require support verification. This knowledge base does not contain individual refund amounts or approval records.",
+            "similarity": 0.40046271681785583,
+            "lexical_similarity": 0.21855239132050808,
+            "primary_rank": 2
+          },
+          {
+            "id": "82feac2acc963e20",
+            "document": "payment_policy.md",
+            "section": "Duplicate payments",
+            "page": null,
+            "text": "If two completed charges appear for the same purchase, contact support with both transaction references and the order number. A pending authorization alongside one completed charge is not necessarily a duplicate payment. Support must verify a duplicate before approving a refund; approved duplicate-payment refunds follow the 5–7 business day refund timeline. The copilot cannot confirm charges or issue a refund.",
+            "similarity": 0.38814854621887207,
+            "lexical_similarity": 0.17784081368063664,
+            "primary_rank": 3
+          },
+          {
+            "id": "617f59e55bb44403",
+            "document": "order_policy.md",
+            "section": "Order cancellation",
+            "page": null,
+            "text": "Order cancellation can be requested from the signed-in Orders page only before dispatch. After an order has been dispatched or shipped, it cannot be cancelled; request a return after delivery, subject to the refund eligibility policy. Submitting a cancellation request does not confirm approval. An approved prepaid cancellation follows the refund processing timeline.",
+            "similarity": 0.332823783159256,
+            "lexical_similarity": 0.21882601357468606,
+            "primary_rank": null
+          },
+          {
+            "id": "a0eab03236626b5c",
+            "document": "refund_policy.md",
+            "section": "Refund eligibility",
+            "page": null,
+            "text": "Request a return through the signed-in Help page within 30 calendar days of delivery. Items must be unused and in their original packaging. Personalized items and opened hygiene products are excluded from standard returns. Damaged or incorrect items require a support review with photos before eligibility is decided. Do not assume an exception for an unlisted product.",
+            "similarity": 0.5455089807510376,
+            "lexical_similarity": 0.057129118937520915,
+            "primary_rank": null
+          }
+        ],
+        "question": "Where is my refund right now?",
+        "response_kind": "private_state",
+        "secondary_categories": [],
+        "grounding": "Exact sentence traceability; relevance is heuristic",
+        "timings": {
+          "classification_ms": 2.39,
+          "retrieval_ms": 24.06,
+          "generation_ms": 0.15,
+          "total_ms": 26.6
+        },
+        "partial": true,
+        "claim_checks": []
+      },
+      "raw_generated_json": null,
+      "fallback_exception_type": null,
+      "source_traceable": true,
+      "semantic_review": "Requires independent human review; NLI/exact checks are automated screens"
+    }
+  ],
+  "assets": {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+    "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+    "bytes": 1117320736,
+    "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "runtime": "llama.cpp b11960",
+    "quantization": "Q4_K_M",
+    "reason": "0.5B produced inconsistent structured abstention decisions in real inference tests"
+  }
+}

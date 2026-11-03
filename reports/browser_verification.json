@@ -1,0 +1,30 @@
+{
+  "browser": "Codex in-app browser",
+  "url": "http://127.0.0.1:8501",
+  "viewports": [
+    {
+      "width": 1280,
+      "height": 900
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "verified": [
+    "Real complaint submission",
+    "Multi-policy response and citations",
+    "Responsive layout and unclipped department",
+    "Real Markdown upload via file chooser",
+    "Uploaded policy used in a cited INR 25 gift-wrapping answer",
+    "Session chart and history",
+    "Clear results and reset uploads"
+  ],
+  "screenshots": [
+    "docs/images/desktop-workspace.jpg",
+    "docs/images/mobile-workspace.jpg",
+    "docs/images/uploaded-policy.jpg",
+    "docs/images/session-analytics.jpg"
+  ],
+  "scope": "Fictional test messages and a session-local QA policy; no user-private data. Example selection/error states additionally covered by AppTest."
+}

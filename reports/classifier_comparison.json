@@ -1,0 +1,288 @@
+{
+  "method": "Same original grouped 893-row validation/test sets. Candidate selection uses validation and 32-case development labels only, never the final challenge. Supplement is train-only.",
+  "original": {
+    "synthetic_test": {
+      "accuracy": 0.9955207166853304,
+      "macro_f1": 0.9943630737113599
+    },
+    "development": {
+      "accuracy": 0.6086956521739131,
+      "macro_f1": 0.5642857142857143
+    }
+  },
+  "candidates": [
+    {
+      "name": "balanced_C4",
+      "settings": [
+        4,
+        true,
+        1.0
+      ],
+      "validation": {
+        "accuracy": 0.9955207166853304,
+        "macro_f1": 0.9946618555304777
+      },
+      "development": {
+        "accuracy": 0.8695652173913043,
+        "macro_f1": 0.8518140589569161
+      },
+      "selection_score": 0.9232379572436968
+    },
+    {
+      "name": "unweighted_C4",
+      "settings": [
+        4,
+        false,
+        1.0
+      ],
+      "validation": {
+        "accuracy": 0.9966405375139977,
+        "macro_f1": 0.9966429979892956
+      },
+      "development": {
+        "accuracy": 0.8695652173913043,
+        "macro_f1": 0.8518140589569161
+      },
+      "selection_score": 0.9242285284731058
+    },
+    {
+      "name": "unweighted_C2_char_half",
+      "settings": [
+        2,
+        false,
+        0.5
+      ],
+      "validation": {
+        "accuracy": 0.9876819708846585,
+        "macro_f1": 0.9858557131849057
+      },
+      "development": {
+        "accuracy": 0.8260869565217391,
+        "macro_f1": 0.8073696145124716
+      },
+      "selection_score": 0.8966126638486887
+    }
+  ],
+  "selected": "unweighted_C4",
+  "supplement": {
+    "authored_rows": 378,
+    "included_rows": 378,
+    "families_rejected_for_near_similarity_to_validation_or_test": 0,
+    "screen_cosine_threshold": 0.82,
+    "assignment": "training only; original validation/test unchanged"
+  },
+  "review_selection": {
+    "threshold": 0.35,
+    "margin": 0.2,
+    "validation_coverage": 0.9966405375139977,
+    "validation_accuracy": 0.996629213483146,
+    "validation_accepted": 890,
+    "development_coverage": 0.8260869565217391,
+    "development_accuracy": 0.9473684210526315,
+    "development_accepted": 19,
+    "development_95_percent_target_met": false
+  },
+  "review_candidates": [
+    {
+      "threshold": 0.35,
+      "margin": 0.05,
+      "validation_coverage": 1.0,
+      "validation_accuracy": 0.9966405375139977,
+      "validation_accepted": 893,
+      "development_coverage": 0.9565217391304348,
+      "development_accuracy": 0.8636363636363636,
+      "development_accepted": 22
+    },
+    {
+      "threshold": 0.35,
+      "margin": 0.1,
+      "validation_coverage": 0.9988801791713325,
+      "validation_accuracy": 0.9966367713004485,
+      "validation_accepted": 892,
+      "development_coverage": 0.9565217391304348,
+      "development_accuracy": 0.8636363636363636,
+      "development_accepted": 22
+    },
+    {
+      "threshold": 0.35,
+      "margin": 0.15,
+      "validation_coverage": 0.9977603583426652,
+      "validation_accuracy": 0.9966329966329966,
+      "validation_accepted": 891,
+      "development_coverage": 0.9130434782608695,
+      "development_accuracy": 0.9047619047619048,
+      "development_accepted": 21
+    },
+    {
+      "threshold": 0.35,
+      "margin": 0.2,
+      "validation_coverage": 0.9966405375139977,
+      "validation_accuracy": 0.996629213483146,
+      "validation_accepted": 890,
+      "development_coverage": 0.8260869565217391,
+      "development_accuracy": 0.9473684210526315,
+      "development_accepted": 19,
+      "development_95_percent_target_met": false
+    },
+    {
+      "threshold": 0.45,
+      "margin": 0.05,
+      "validation_coverage": 0.9966405375139977,
+      "validation_accuracy": 0.996629213483146,
+      "validation_accepted": 890,
+      "development_coverage": 0.8260869565217391,
+      "development_accuracy": 0.8947368421052632,
+      "development_accepted": 19
+    },
+    {
+      "threshold": 0.45,
+      "margin": 0.1,
+      "validation_coverage": 0.9966405375139977,
+      "validation_accuracy": 0.996629213483146,
+      "validation_accepted": 890,
+      "development_coverage": 0.8260869565217391,
+      "development_accuracy": 0.8947368421052632,
+      "development_accepted": 19
+    },
+    {
+      "threshold": 0.45,
+      "margin": 0.15,
+      "validation_coverage": 0.9955207166853304,
+      "validation_accuracy": 0.9966254218222722,
+      "validation_accepted": 889,
+      "development_coverage": 0.8260869565217391,
+      "development_accuracy": 0.8947368421052632,
+      "development_accepted": 19
+    },
+    {
+      "threshold": 0.45,
+      "margin": 0.2,
+      "validation_coverage": 0.9944008958566629,
+      "validation_accuracy": 0.9966216216216216,
+      "validation_accepted": 888,
+      "development_coverage": 0.782608695652174,
+      "development_accuracy": 0.9444444444444444,
+      "development_accepted": 18
+    },
+    {
+      "threshold": 0.55,
+      "margin": 0.05,
+      "validation_coverage": 0.9899216125419933,
+      "validation_accuracy": 0.996606334841629,
+      "validation_accepted": 884,
+      "development_coverage": 0.782608695652174,
+      "development_accuracy": 0.9444444444444444,
+      "development_accepted": 18
+    },
+    {
+      "threshold": 0.55,
+      "margin": 0.1,
+      "validation_coverage": 0.9899216125419933,
+      "validation_accuracy": 0.996606334841629,
+      "validation_accepted": 884,
+      "development_coverage": 0.782608695652174,
+      "development_accuracy": 0.9444444444444444,
+      "development_accepted": 18
+    },
+    {
+      "threshold": 0.55,
+      "margin": 0.15,
+      "validation_coverage": 0.9899216125419933,
+      "validation_accuracy": 0.996606334841629,
+      "validation_accepted": 884,
+      "development_coverage": 0.782608695652174,
+      "development_accuracy": 0.9444444444444444,
+      "development_accepted": 18
+    },
+    {
+      "threshold": 0.55,
+      "margin": 0.2,
+      "validation_coverage": 0.9899216125419933,
+      "validation_accuracy": 0.996606334841629,
+      "validation_accepted": 884,
+      "development_coverage": 0.782608695652174,
+      "development_accuracy": 0.9444444444444444,
+      "development_accepted": 18
+    },
+    {
+      "threshold": 0.65,
+      "margin": 0.05,
+      "validation_coverage": 0.9776035834266518,
+      "validation_accuracy": 0.9988545246277205,
+      "validation_accepted": 873,
+      "development_coverage": 0.6086956521739131,
+      "development_accuracy": 0.9285714285714286,
+      "development_accepted": 14
+    },
+    {
+      "threshold": 0.65,
+      "margin": 0.1,
+      "validation_coverage": 0.9776035834266518,
+      "validation_accuracy": 0.9988545246277205,
+      "validation_accepted": 873,
+      "development_coverage": 0.6086956521739131,
+      "development_accuracy": 0.9285714285714286,
+      "development_accepted": 14
+    },
+    {
+      "threshold": 0.65,
+      "margin": 0.15,
+      "validation_coverage": 0.9776035834266518,
+      "validation_accuracy": 0.9988545246277205,
+      "validation_accepted": 873,
+      "development_coverage": 0.6086956521739131,
+      "development_accuracy": 0.9285714285714286,
+      "development_accepted": 14
+    },
+    {
+      "threshold": 0.65,
+      "margin": 0.2,
+      "validation_coverage": 0.9776035834266518,
+      "validation_accuracy": 0.9988545246277205,
+      "validation_accepted": 873,
+      "development_coverage": 0.6086956521739131,
+      "development_accuracy": 0.9285714285714286,
+      "development_accepted": 14
+    },
+    {
+      "threshold": 0.75,
+      "margin": 0.05,
+      "validation_coverage": 0.9608062709966405,
+      "validation_accuracy": 1.0,
+      "validation_accepted": 858,
+      "development_coverage": 0.5217391304347826,
+      "development_accuracy": 0.9166666666666666,
+      "development_accepted": 12
+    },
+    {
+      "threshold": 0.75,
+      "margin": 0.1,
+      "validation_coverage": 0.9608062709966405,
+      "validation_accuracy": 1.0,
+      "validation_accepted": 858,
+      "development_coverage": 0.5217391304347826,
+      "development_accuracy": 0.9166666666666666,
+      "development_accepted": 12
+    },
+    {
+      "threshold": 0.75,
+      "margin": 0.15,
+      "validation_coverage": 0.9608062709966405,
+      "validation_accuracy": 1.0,
+      "validation_accepted": 858,
+      "development_coverage": 0.5217391304347826,
+      "development_accuracy": 0.9166666666666666,
+      "development_accepted": 12
+    },
+    {
+      "threshold": 0.75,
+      "margin": 0.2,
+      "validation_coverage": 0.9608062709966405,
+      "validation_accuracy": 1.0,
+      "validation_accepted": 858,
+      "development_coverage": 0.5217391304347826,
+      "development_accuracy": 0.9166666666666666,
+      "development_accepted": 12
+    }
+  ]
+}

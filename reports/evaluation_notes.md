@@ -1,4 +1,6 @@
-# Evaluation notes
+# Historical baseline evaluation notes
+
+This file preserves the original build's results at commit `c516d1c64835bd036620438a80e3bd7b83136be7`; the numbers and environment limitations below are historical. For the upgrade, see [same-data comparison](before_after.md), [first frozen challenge](challenge_v1.md), [actual local LLM inference](local_llm_evaluation.md), [101-test summary](test_summary.json), and [real browser checks](browser_verification.json).
 
 All final results were produced by executed scripts on 3 November 2026. Generation used the deterministic extractive engine. No Ollama model was available, and no cloud generation was called.
 

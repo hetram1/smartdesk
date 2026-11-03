@@ -1,0 +1,9 @@
+{
+  "challenge_cases": 74,
+  "unique_normalized_questions": 74,
+  "exact_normalized_overlap_with_classifier_data": 0,
+  "exact_normalized_overlap_with_prior_evaluation_questions": 0,
+  "limitation": "Exact normalization overlap only, not independent semantic novelty verification",
+  "frozen_sha256": "d0809f8ddcc0da6e470fc7a08c3e53ea8edb638e6f64792a96c0a7ca530f658a",
+  "current_sha256": "d0809f8ddcc0da6e470fc7a08c3e53ea8edb638e6f64792a96c0a7ca530f658a"
+}
