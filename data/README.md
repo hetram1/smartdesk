@@ -1,0 +1,11 @@
+# Data provenance and licensing
+
+`sample_tickets.csv` and `reports/classifier_splits.csv` contain **synthetic** support utterances, not real customer complaints. The sample and project-authored additions are distributed under [CDLA-Sharing-1.0](../licenses/CDLA-Sharing-1.0.txt), independently of the MIT application code.
+
+Upstream provider: **Bitext Innovations**. Source: [Bitext customer-support intent dataset](https://huggingface.co/datasets/bitext/Bitext-customer-support-llm-chatbot-training-dataset), revision `430d1a8`, originally 26,872 rows. Its data card identifies synthetic utterances, intents, language variation tags, and the CDLA-Sharing-1.0 license. Only instructions and labels are used; its generated assistant responses are not policy evidence or training targets here.
+
+Preparation removes empty/invalid messages and normalized exact duplicates, samples 160 examples per retained intent with seed 42, and maps categories. `CANCEL` and `SHIPPING` map to Order; the `track_order` intent maps to Delivery. Account, Payment, Refund, Delivery, Order, Contact/Feedback retain their appropriate routing labels. Newsletter opt-ins are excluded because they do not represent a paid plan. The script adds 240 examples from 60 paid-subscription templates and 64 examples from 16 duplicate/failed-payment templates. All variants retain a family ID and stay within one split. The payment supplement was added after mandatory development cases exposed a coverage gap; it is not external validation.
+
+Final sample: **4,464** examples: 4,160 upstream and 304 project-authored. [provenance.json](provenance.json) records mappings, counts, source revision, and the raw download SHA-256. Preparation is reproducible with `python -m scripts.prepare_data`; the larger raw file is ignored by Git.
+
+`policies/` is a project-authored, fictional Northstar Shop knowledge base. `evaluation/` contains 42 hand-authored development questions and 13 mandatory demonstration cases. They were used to find and fix bugs and are not a blind benchmark. Expected facts are annotations read only by evaluation scripts, never the production pipeline. Policies and evaluation annotations are covered by the repository's MIT license.

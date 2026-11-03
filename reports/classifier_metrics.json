@@ -1,0 +1,294 @@
+{
+  "seed": 42,
+  "samples": {
+    "train": 2678,
+    "validation": 893,
+    "test": 893
+  },
+  "accuracy": 0.9955207166853304,
+  "macro_f1": 0.9943630737113599,
+  "baseline_accuracy": 0.21500559910414332,
+  "baseline_macro_f1": 0.05055957867017775,
+  "classification_report": {
+    "Account": {
+      "precision": 0.9896373056994818,
+      "recall": 0.9947916666666666,
+      "f1-score": 0.9922077922077922,
+      "support": 192.0
+    },
+    "Delivery": {
+      "precision": 0.9896907216494846,
+      "recall": 1.0,
+      "f1-score": 0.9948186528497409,
+      "support": 96.0
+    },
+    "General Support": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 128.0
+    },
+    "Order": {
+      "precision": 0.9947916666666666,
+      "recall": 0.9947916666666666,
+      "f1-score": 0.9947916666666666,
+      "support": 192.0
+    },
+    "Payment": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 141.0
+    },
+    "Refund": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 96.0
+    },
+    "Subscription": {
+      "precision": 1.0,
+      "recall": 0.9583333333333334,
+      "f1-score": 0.9787234042553191,
+      "support": 48.0
+    },
+    "accuracy": 0.9955207166853304,
+    "macro avg": {
+      "precision": 0.9963028134308046,
+      "recall": 0.9925595238095237,
+      "f1-score": 0.9943630737113599,
+      "support": 893.0
+    },
+    "weighted avg": {
+      "precision": 0.9955438655908746,
+      "recall": 0.9955207166853304,
+      "f1-score": 0.9955041547387755,
+      "support": 893.0
+    }
+  },
+  "labels": [
+    "Account",
+    "Delivery",
+    "General Support",
+    "Order",
+    "Payment",
+    "Refund",
+    "Subscription"
+  ],
+  "confusion_matrix": [
+    [
+      191,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      96,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      128,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      191,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      141,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      96,
+      0
+    ],
+    [
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      46
+    ]
+  ],
+  "near_duplicate_cosine_threshold": 0.82,
+  "groups": 2704,
+  "cross_split_near_duplicate_groups": 0,
+  "review_threshold": 0.35,
+  "validation_threshold_selection": {
+    "threshold": 0.35,
+    "coverage": 0.9955207166853304,
+    "accuracy": 0.9876265466816648,
+    "accepted": 889
+  },
+  "validation_threshold_candidates": [
+    {
+      "threshold": 0.35,
+      "coverage": 0.9955207166853304,
+      "accuracy": 0.9876265466816648,
+      "accepted": 889
+    },
+    {
+      "threshold": 0.375,
+      "coverage": 0.9955207166853304,
+      "accuracy": 0.9876265466816648,
+      "accepted": 889
+    },
+    {
+      "threshold": 0.4,
+      "coverage": 0.9955207166853304,
+      "accuracy": 0.9876265466816648,
+      "accepted": 889
+    },
+    {
+      "threshold": 0.425,
+      "coverage": 0.9944008958566629,
+      "accuracy": 0.9876126126126126,
+      "accepted": 888
+    },
+    {
+      "threshold": 0.45,
+      "coverage": 0.9944008958566629,
+      "accuracy": 0.9876126126126126,
+      "accepted": 888
+    },
+    {
+      "threshold": 0.475,
+      "coverage": 0.9932810750279956,
+      "accuracy": 0.9887260428410372,
+      "accepted": 887
+    },
+    {
+      "threshold": 0.5,
+      "coverage": 0.9921612541993281,
+      "accuracy": 0.989841986455982,
+      "accepted": 886
+    },
+    {
+      "threshold": 0.525,
+      "coverage": 0.9910414333706606,
+      "accuracy": 0.9909604519774011,
+      "accepted": 885
+    },
+    {
+      "threshold": 0.55,
+      "coverage": 0.9888017917133258,
+      "accuracy": 0.9920724801812004,
+      "accepted": 883
+    },
+    {
+      "threshold": 0.575,
+      "coverage": 0.9876819708846585,
+      "accuracy": 0.9920634920634921,
+      "accepted": 882
+    },
+    {
+      "threshold": 0.6,
+      "coverage": 0.9854423292273237,
+      "accuracy": 0.9931818181818182,
+      "accepted": 880
+    },
+    {
+      "threshold": 0.625,
+      "coverage": 0.9832026875699889,
+      "accuracy": 0.9954441913439636,
+      "accepted": 878
+    },
+    {
+      "threshold": 0.65,
+      "coverage": 0.9798432250839866,
+      "accuracy": 0.9954285714285714,
+      "accepted": 875
+    },
+    {
+      "threshold": 0.675,
+      "coverage": 0.9776035834266518,
+      "accuracy": 0.995418098510882,
+      "accepted": 873
+    },
+    {
+      "threshold": 0.7,
+      "coverage": 0.9764837625979843,
+      "accuracy": 0.9954128440366973,
+      "accepted": 872
+    },
+    {
+      "threshold": 0.725,
+      "coverage": 0.973124300111982,
+      "accuracy": 0.9953970080552359,
+      "accepted": 869
+    },
+    {
+      "threshold": 0.75,
+      "coverage": 0.9641657334826428,
+      "accuracy": 0.9953542392566783,
+      "accepted": 861
+    },
+    {
+      "threshold": 0.775,
+      "coverage": 0.9552071668533034,
+      "accuracy": 0.9964830011723329,
+      "accepted": 853
+    },
+    {
+      "threshold": 0.8,
+      "coverage": 0.948488241881299,
+      "accuracy": 0.9964580873671782,
+      "accepted": 847
+    },
+    {
+      "threshold": 0.825,
+      "coverage": 0.93505039193729,
+      "accuracy": 0.9976047904191617,
+      "accepted": 835
+    },
+    {
+      "threshold": 0.85,
+      "coverage": 0.916013437849944,
+      "accuracy": 0.9987775061124694,
+      "accepted": 818
+    },
+    {
+      "threshold": 0.875,
+      "coverage": 0.8812989921612542,
+      "accuracy": 0.9987293519695044,
+      "accepted": 787
+    },
+    {
+      "threshold": 0.9,
+      "coverage": 0.8421052631578947,
+      "accuracy": 1.0,
+      "accepted": 752
+    }
+  ],
+  "probability_caveat": "Raw probabilities are NOT calibrated. Threshold selected on validation data; accuracy is not an answer-reliability score."
+}

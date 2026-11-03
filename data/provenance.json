@@ -1,0 +1,45 @@
+{
+  "dataset": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+  "revision": "430d1a8",
+  "license": "CDLA-Sharing-1.0",
+  "upstream_is_synthetic": true,
+  "raw_sha256": "6f81102b0100b97b8468eb04368033a23206bf1fde9d53500d5806ec1001a434",
+  "raw_rows": 26872,
+  "invalid_or_duplicate_removed": 2852,
+  "sample_per_intent": 160,
+  "seed": 42,
+  "rows": 4464,
+  "category_mapping": {
+    "ACCOUNT": "Account",
+    "CANCEL": "Order",
+    "CANCELLATION_FEE": "Order",
+    "DELIVERY": "Delivery",
+    "FEEDBACK": "General Support",
+    "INVOICE": "Payment",
+    "ORDER": "Order",
+    "PAYMENT": "Payment",
+    "REFUND": "Refund",
+    "SHIPPING": "Order",
+    "SHIPPING_ADDRESS": "Order",
+    "CONTACT": "General Support",
+    "CONTACT_CUSTOMER_SERVICE": "General Support"
+  },
+  "intent_overrides": {
+    "track_order": "Delivery"
+  },
+  "counts": {
+    "Order": 960,
+    "Account": 960,
+    "Payment": 704,
+    "General Support": 640,
+    "Refund": 480,
+    "Delivery": 480,
+    "Subscription": 240
+  },
+  "origins": {
+    "bitext_synthetic": 4160,
+    "project_synthetic": 304
+  },
+  "excluded": "SUBSCRIPTION/newsletter_subscription: marketing opt-in is not a paid plan",
+  "modifications": "Selected instruction/intent fields; normalized text; mapped labels; sampled intents; added 240 subscription and 64 payment examples. Corrected CANCEL/SHIPPING mappings and added duplicate-payment phrasing after the mandatory development examples exposed coverage gaps."
+}
