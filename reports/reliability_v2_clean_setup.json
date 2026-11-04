@@ -1,0 +1,37 @@
+{
+  "python": "3.12.16",
+  "torch": "2.15.0+cpu",
+  "installer": "fresh project-local uv environment; exact CPU torch then requirements.lock and requirements-dev.txt; pip check passed",
+  "source_matches_final_python_files": true,
+  "fitted_classifier_or_index_copied": false,
+  "pretrained_cache_reused": true,
+  "training": {
+    "train": 3056,
+    "validation": 893,
+    "test": 893,
+    "test_accuracy": 0.9876819708846585,
+    "test_macro_f1": 0.9807336054336734
+  },
+  "tests": {
+    "tests": 130,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 130,
+    "seconds": 34.884,
+    "date": "2026-11-04"
+  },
+  "http": {
+    "command": "python -m streamlit run app.py --server.headless=true --server.address=127.0.0.1 --server.port=<temporary port>",
+    "url": "http://127.0.0.1:64402",
+    "python": "3.12.16",
+    "health_ok": true,
+    "root_http_ok": true,
+    "process_stopped": true,
+    "ollama_models_detected": [],
+    "browser_visual_check": "This script checks HTTP only. See browser_verification.json for separate real browser checks.",
+    "ui_verification": "Streamlit AppTest covers example selection, submit, source display, index rebuild, counters, clear, and empty input."
+  },
+  "global_python_modified": false,
+  "scope": "New local environment and fitted artifacts; downloaded pretrained cache reused, not a repeated cold network download"
+}

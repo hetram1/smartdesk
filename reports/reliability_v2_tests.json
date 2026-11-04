@@ -1,0 +1,14 @@
+{
+  "local": {
+    "tests": 130,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 130,
+    "seconds": 35.0,
+    "date": "2026-11-04"
+  },
+  "original_suite_tests": 101,
+  "new_regression_tests": 29,
+  "provider_mocks": "contract/failure tests; actual inference recorded separately"
+}

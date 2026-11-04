@@ -12,7 +12,9 @@ from src.pipeline import SupportPipeline
 from src.retriever import Retriever, fingerprint, policy_paths
 from src.uploads import PolicyWorkspace
 
-st.set_page_config(page_title="SmartDesk · Support Copilot", page_icon="✳", layout="wide")
+st.set_page_config(
+    page_title="SmartDesk — AI Customer Support Assistant", page_icon="✳", layout="wide"
+)
 st.markdown(
     """<style>
 .block-container {max-width:1280px;padding-top:2rem;padding-bottom:3rem}
@@ -169,7 +171,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 st.title("SmartDesk")
-st.markdown("### AI-Powered Customer Support Copilot")
+st.markdown("### AI Customer Support Assistant")
 st.markdown(
     '<div class="hero-note">Turn a customer message into a clear next step. '
     "Review the route, inspect the evidence, and prepare a reply with the policy in view.</div>",

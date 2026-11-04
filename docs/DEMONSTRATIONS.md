@@ -1,3 +1,5 @@
+> Historical demonstrations from release `8ae6fcd`. For current executed responses, see [reliability demonstrations](RELIABILITY_DEMONSTRATIONS.md).
+
 # Five executed demonstrations
 
 These are exact recorded outputs, including punctuation and paragraph breaks. Fictional Northstar Shop policies support the answers. The local LLM output is a real CPU inference result; the other examples use deterministic extraction or safety abstention. Generated replies still require agent review.

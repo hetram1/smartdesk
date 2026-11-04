@@ -26,6 +26,7 @@ def main():
     )
     parser.add_argument("--mode", choices=["local", "ollama"], default="local")
     parser.add_argument("--model", default=None)
+    parser.add_argument("--report-name", default="reliability_v2_local_llm")
     args = parser.parse_args()
     model = (
         args.model or os.getenv("LOCAL_LLM_MODEL", "smartdesk-qwen-1.5b")
@@ -77,7 +78,7 @@ def main():
         "hardware": "Intel Core i5-13450HX; 16 GB RAM; CPU-only, four inference threads",
         "cases": rows,
     }
-    (REPORTS / "local_llm_evaluation.json").write_text(
+    (REPORTS / f"{args.report_name}.json").write_text(
         json.dumps(payload, indent=2, ensure_ascii=False), "utf-8"
     )
     lines = [
@@ -106,7 +107,9 @@ def main():
             "Semantic review remains required.",
             "",
         ]
-    (REPORTS / "local_llm_evaluation.md").write_text("\n".join(lines), "utf-8")
+    (REPORTS / f"{args.report_name}.md").write_text(
+        "\n".join(line.rstrip() for line in lines), "utf-8"
+    )
     print(json.dumps(summary, indent=2))
     if not actual:
         raise SystemExit(

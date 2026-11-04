@@ -1,0 +1,17 @@
+{
+  "url": "http://127.0.0.1:8502",
+  "observed_title": "SmartDesk — AI Customer Support Assistant",
+  "verified_in_real_browser": [
+    "renamed title and subtitle",
+    "actual multi-policy card update plus renewal-cancellation submission",
+    "both source citations",
+    "category, department and review flag",
+    "session request/review counters"
+  ],
+  "pdf_ingestion": "real PDF extraction, parser deadlines, upload isolation and source tracing verified by integration tests",
+  "pdf_browser_upload": "Unverified: browser filechooser timed out; Windows fallback was stopped because the automation could not determine the browser URL reliably",
+  "analytics": "AppTest verifies submission, counts, history and clear; real charts were verified in historical release only",
+  "new_screenshots": [],
+  "historical_screenshots": "docs/images/; previous release, not the current naming",
+  "port_note": "Port 8501 belongs to another project and was not stopped or modified"
+}

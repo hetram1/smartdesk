@@ -28,11 +28,39 @@ def normalize_query(text: str) -> str:
         r"\b(truck has left|truck left|already sent out)\b": "after dispatch",
         r"\b(broken|smashed|cracked)\b": "damaged",
         r"\b(money back|reimbursed|reimbursement)\b": "refund",
+        r"\b(called off|call off)\b": "cancelled",
+        r"\b(repayment|reimbursements?)\b": "refund",
+        r"\b(send (?:it|the (?:unused )?item) back)\b": "return item",
+        r"\b(unopened|unworn)\b": "unused original packaging",
+        r"\b(carton|box|goods)\b": "parcel item",
+        r"\b(crushed|fractured|shattered)\b": "damaged",
+        r"\b(temporary hold|reservation|preauthorization|pre-authorisation)\b": "pending authorization",
+        r"\b(double payment|double debit|double charge|billed twice)\b": "duplicate payment",
+        r"\b(left the warehouse|left your warehouse|left the depot)\b": "after dispatch",
+        r"\b(still at the warehouse|not sent out|not shipped yet)\b": "before dispatch",
+        r"\b(edited|edit|amend|amended)\b": "modify",
+        r"\b(purchase confirmation|receipt email)\b": "order confirmation",
+        r"\b(reset url|recovery link)\b": "password reset link",
+        r"\b(a second time|second use)\b": "twice",
+        r"\b(stranger|intruder|hacked|hacker)\b": "unauthorized access",
+        r"\b(someone senior|manager|senior agent)\b": "supervisor",
+        r"\b(work week|weekdays)\b": "Monday Friday support hours",
+        r"\b(help team|help desk|helpdesk)\b": "support",
+        r"\b(disable|ending|end|unsubscribe)\b": "cancel",
+        r"\b(switched off|switch off|prevent)\b": "cancel",
+        r"\b(bounced)\b": "failed",
+        r"\b(remove|erase|close) (my |the )?(account|profile)\b": "delete account",
     }
     text = text.lower()
     if re.search(r"\btwice\b", text) and re.search(r"charg|payment|debit|money|purchase", text):
         text += " duplicate payment"
     for pattern, replacement in aliases.items():
+        if (
+            replacement == "late delivery"
+            and re.search(r"email|confirmation|reset link", text)
+            and not re.search(r"parcel|package|shipment", text)
+        ):
+            continue
         text = re.sub(pattern, replacement, text)
     return text
 
@@ -42,140 +70,169 @@ class RequestFacet:
     name: str
     query: str
     category: str
+    section: str | None = None
 
 
 def request_facets(message: str) -> list[RequestFacet]:
-    text = normalize_query(message)
-    facets = []
+    text = normalize_query(message).replace("-", " ")
+    facets: list[RequestFacet] = []
 
-    def add(name: str, query: str, category: str):
-        facets.append(RequestFacet(name, query, category))
+    def has(pattern):
+        return bool(re.search(pattern, text))
 
-    if re.search(r"\b(duplicate|two completed|two settled|two successful)\b", text):
-        add(
-            "duplicate_payment",
-            "duplicate payments completed charges transaction references",
-            "Payment",
-        )
-    elif re.search(
-        r"\b(payment|pay|debit|deducted|checkout|bank|cards?|charge|charged|hold|authorization)\b",
-        text,
-    ) and not re.search(
-        r"\b(subscription|membership|renew|renewal|plus|every month|recurring)\b", text
+    def add(name, section, category):
+        if not any(f.name == name for f in facets):
+            facets.append(RequestFacet(name, section, category, section))
+
+    subscription = has(
+        r"\b(subscription|membership|renew\w*|plus|every month|recurring|monthly plan|paid plan)\b"
+    )
+    deleting = has(r"delet\w*.*(?:account|profile)|(?:account|profile).*delet")
+    cancellation = has(r"\b(cancel|cancellation|cancelling)\b")
+    refund = has(r"\b(refund\w*|return\w*|personalized)\b") or has(
+        r"(?:whole|entire) amount.*(?:back|shipping)"
+    )
+    amount = (
+        has(r"\b(full|whole|entire) (?:refund|amount)|postage|original shipping|shipping fee")
+        and refund
+    )
+    return_item = has(r"\b(return|returns|unused|personalized|hygiene|send back)\b")
+    simple_cancel_or_return = (
+        cancellation
+        and return_item
+        and not has(r"refund|money|unused|eligib|personalized|hygiene|days|packaging")
+    )
+    if simple_cancel_or_return:
+        return_item = False
+    if has(r"\bapprov\w*\b|\bclock\b") and has(
+        r"refund|return|credit|paid|payment method|bank account"
     ):
-        failed = re.search(
-            r"fail|error|didn.t go through|deduct|money taken|pending|hold|settled", text
-        )
-        methods = re.search(
-            r"which.*cards?|payment methods|pay cash|pay using|accept|use to pay|can i pay", text
-        )
-        prefix = (
-            "failed payments pending debit "
-            if failed
-            else "accepted payment methods "
-            if methods
-            else ""
-        )
-        add("payment", prefix + text, "Payment")
-    if re.search(r"\bcancelled|\bcanceled", text) and re.search(
-        r"no money|still.*money|money.*back", text
+        return_item = False
+    duplicate = has(r"\b(duplicate|two completed|two settled|two successful)\b") or (
+        has(r"pending|authorization|hold") and has(r"double|another|beside|alongside|two.*charges")
+    )
+    if duplicate:
+        add("duplicate_payment", "Duplicate payments", "Payment")
+    elif not subscription and has(
+        r"\b(payment|pay|debit|deducted|checkout|bank|cards?|charge|charged|hold|authorization)\b"
     ):
-        text += " refund"
-    if re.search(r"\b(refund|return|returns|personalized)\b", text):
-        eligibility = bool(
-            re.search(
-                r"\b(return|returns|eligible|eligibility|personalized|unused|opened|hygiene)\b",
-                text,
-            )
-        )
-        add(
-            "refund_eligibility" if eligibility else "refund_timing",
-            text if eligibility else "refund processing approval timeline business days " + text,
-            "Refund",
-        )
-        if re.search(
-            r"\b(full refund|shipping fees|shipping fee|shipping cost|postage|reimburse)\b", text
+        if has(
+            r"which.*cards?|payment methods|pay cash|pay using|accept|use to pay|can i pay|declin|force.*through"
         ):
-            add(
-                "refund_amount",
-                "refund amount original shipping fees incorrect damaged item",
-                "Refund",
-            )
+            add("payment_methods", "Accepted payment methods", "Payment")
+        elif has(r"fail|error|didn.t go through|deduct|pending|hold|debit"):
+            add("failed_payment", "Failed payments and pending debits", "Payment")
+    if refund and not subscription:
+        if return_item:
+            add("refund_eligibility", "Refund eligibility", "Refund")
+        if amount:
+            add("refund_amount", "Refund amount", "Refund")
+        if not return_item and not amount and not cancellation:
+            add("refund_timing", "Refund processing", "Refund")
+        elif has(r"how long|when.*refund|refund.*(?:days|timeline|approval)|clock start"):
+            add("refund_timing", "Refund processing", "Refund")
     if (
-        re.search(r"\b(cancel|cancellation)\b", text)
-        and re.search(r"\b(order|shipped|dispatch|parcel|shipping)\b", text)
-        and not re.search(r"\b(cancelled|canceled)\b", text)
+        has(r"\bcancelled|\bcanceled")
+        and has(r"waiting|still|cash|money|refund")
+        and not subscription
     ):
-        add("order_cancellation", "order cancellation after shipped dispatch " + text, "Order")
-        if re.search(r"\b(refund|money back)\b", text) and not any(
-            f.name == "refund_eligibility" for f in facets
+        add("refund_timing", "Refund processing", "Refund")
+    if (
+        cancellation
+        and not subscription
+        and has(r"\b(order|purchase|shipped|dispatch|parcel|shipping)\b")
+    ):
+        add("order_cancellation", "Order cancellation", "Order")
+        if refund and not simple_cancel_or_return:
+            add("refund_eligibility", "Refund eligibility", "Refund")
+    if has(r"\b(address|modify|modification)\b") and not has(
+        r"ceo|executive|email address|home address|return.*address|address.*return"
+    ):
+        add("order_change", "Delivery address and order changes", "Order")
+    if (
+        has(r"confirmation|confirming|receipt")
+        and has(r"order|purchase|checkout|inbox")
+        and not has(r"cancel|subscription|renew")
+        and not any(f.name == "failed_payment" for f in facets)
+    ):
+        add("order_confirmation", "Order confirmation", "Order")
+    damaged = has(r"\b(damaged|damage)\b")
+    if damaged and has(r"parcel|package|item|delivery|arrived|goods"):
+        add("damaged_delivery", "Report a damaged parcel", "Delivery")
+    elif has(r"marked delivered|says delivered|delivered but|delivery scan"):
+        add("missing_delivery", "Missing parcel marked delivered", "Delivery")
+    elif has(
+        r"shipping.*(?:free|charge|cost|coverage)|(?:free|charge|cost).*shipping|ship outside|international|express|within india|deliver.*\bto\b|geographic"
+    ):
+        add("shipping_coverage", "Shipping coverage", "Delivery")
+    elif has(r"\b(late|delay\w*|estimate\w*|tracking|never arrived|not received)\b") or (
+        has(r"\b(delivery|shipment|shipping|package|parcel)\b") and not facets
+    ):
+        add("late_delivery", "Late delivery", "Delivery")
+    if deleting:
+        add("account_deletion", "Account deletion", "Account")
+    if has(r"unauthori.ed|without permission|compromis|someone.*access|stranger|intruder"):
+        add("account_compromise", "Suspected account compromise", "Account")
+    elif has(r"password|reset link|reset url|log.?in|sign.?in|registered email"):
+        add("password_reset", "Password reset", "Account")
+    if subscription and (not deleting or has(r"\band\b.*\b(cancel|stop|turn off)\b")):
+        if has(
+            r"(?:change|update|replace).*card|card.*(?:change|update)|payment method|billing date.*change"
         ):
-            add(
-                "refund_eligibility",
-                "return refund eligibility unused packaging personalized item",
-                "Refund",
-            )
-    if re.search(r"\b(address|modify|modification)\b", text) and not re.search(
-        r"\b(ceo|home address|executive|email address)\b", text
-    ):
-        add("order_change", "delivery address order changes before after dispatch " + text, "Order")
-    if re.search(r"\b(parcel|package|delivery|shipment|shipping)\b", text) and not any(
-        f.name in {"order_cancellation", "order_change", "refund_amount"} for f in facets
-    ):
-        if re.search(r"\b(damaged|damage)\b", text):
-            add("damaged_delivery", "report damaged parcel packaging photos " + text, "Delivery")
-        elif re.search(r"marked delivered|says delivered|delivered but|delivery scan", text):
-            add(
-                "missing_delivery",
-                "missing parcel marked delivered not received reporting window",
-                "Delivery",
-            )
-        else:
-            add("delivery", text, "Delivery")
-    if re.search(
-        r"password|reset link|log.?in|sign.?in|registered email|unauthori.ed|account|profile", text
-    ):
-        clauses = re.split(r"\band\b|\balso\b|;", text)
-        account_query = " ".join(
-            c
-            for c in clauses
-            if re.search(r"password|reset|log.?in|sign.?in|email|account|profile", c)
-        )
-        add("account", account_query or text, "Account")
-    if re.search(
-        r"\b(subscription|membership|renew|renewal|plus|every month|recurring|monthly plan)\b", text
-    ):
-        clauses = re.split(r"\band\b|\balso\b|;", text)
-        subscription_query = " ".join(
-            c
-            for c in clauses
-            if re.search(r"subscription|membership|renew|plus|every month|recurring", c)
-        )
-        if re.search(
-            r"\b(stop|cancel|cancelling|unsubscribe|end|disable)\b|turn off", subscription_query
-        ) and not re.search(
-            r"payment.*fail|fail.*payment|access.*stopp|stopp.*access", subscription_query
+            add("subscription_card", "Change subscription payment method", "Subscription")
+        if has(
+            r"cancel|stop.*(?:renew|money|taking|billing)|turn off|automatic.*refund|refund.*automatic"
+        ) and not has(r"fail.*payment|payment.*fail|access.*stopp|stopp.*access"):
+            add("subscription_cancel", "Cancel subscription renewal", "Subscription")
+        if not any(f.name.startswith("subscription_") for f in facets) or has(
+            r"how much|price|cost|annual|free trial"
         ):
-            subscription_query = "cancel subscription renewal benefits " + subscription_query
-        add("subscription", subscription_query or text, "Subscription")
-    if re.search(
-        r"support.*(hours|available|respond|response)|supervisor|unresolved|complaint|feedback",
-        text,
+            add("subscription_billing", "Subscription billing", "Subscription")
+    if has(r"supervisor|unresolved|not resolved|escalat"):
+        add("support_escalation", "Supervisor review of an unresolved case", "General Support")
+    elif has(r"feedback|complaint") and not has(r"support.*(?:hour|respond|response)"):
+        add("support_feedback", "Feedback", "General Support")
+    elif has(
+        r"support.*(?:hours|available|respond|response)|weekends|work week|initial reply|first.*response|first.*reply|business day.*(?:promise|solve)|sensitive details|what details.*(?:provide|contact)|when.*support|support.*when"
     ):
-        add("support", text, "General Support")
-    if any(f.name == "order_cancellation" for f in facets) and not re.search(
-        r"how long|when|days|timeline", text
+        add("support_hours", "Support hours and response times", "General Support")
+    if has(
+        r"can you (?:actually )?(?:issue|create|access|cancel)|only explain policy|what can (?:you|this assistant) do"
     ):
-        facets = [f for f in facets if f.name != "refund_timing"]
-    if any(f.name == "subscription" for f in facets) and not re.search(
-        r"how long|when.*refund|refund.*days", text
-    ):
-        facets = [f for f in facets if f.name != "refund_timing"]
-    if re.search(r"delet\w*.*account|account.*delet", text) and not re.search(
-        r"\band\s+(i|please|want|need|cancel|stop)\b", text
-    ):
-        facets = [f for f in facets if f.name != "subscription"]
+        facets = [
+            RequestFacet(
+                "capabilities",
+                "Scope of this knowledge base",
+                "General Support",
+                "Scope of this knowledge base",
+            )
+        ]
     return facets
+
+
+def requested_details(message: str) -> list[tuple[str, str]]:
+    """Specific capabilities need explicit evidence, not just a broad category match."""
+    text = normalize_query(message)
+    requirements = [
+        (
+            r"two.?factor|two.?step|\b2fa\b|multi.?factor|authenticator",
+            r"two.?factor|two.?step|\b2fa\b|multi.?factor|authenticator",
+            "authentication feature",
+        ),
+        (
+            r"discount|coupon|promo code|student|concession",
+            r"(?s)(?=.*\bstudents?\b)(?=.*(?:discount|concession))"
+            if re.search(r"\bstudent\b", text)
+            else r"discount|coupon|promo code|concession",
+            "discount or concession",
+        ),
+        (
+            r"(?:return|returns).*(?:street address|warehouse|mail|post)|(?:warehouse|mail|street address).*return",
+            r"(?:return|returns).*(?:address|warehouse)|(?:address|warehouse).*return",
+            "return destination",
+        ),
+    ]
+    return [(name, support) for request, support, name in requirements if re.search(request, text)]
 
 
 def needs_clarification(message: str) -> bool:
@@ -191,10 +248,12 @@ def relevant_sentences(hit: SearchHit, question: str) -> list[str]:
         return parts
     query = content_words(normalize_query(question))
     capability = re.compile(
-        r"copilot|knowledge base|only an authenticated|cannot (see|read|confirm|check)",
+        r"assistant|knowledge base|only an authenticated|cannot (see|read|confirm|check)",
         re.IGNORECASE,
     )
     candidates = [i for i, s in enumerate(parts) if not capability.search(s)]
+    if hit.passage.section == "Scope of this knowledge base":
+        return parts
     if not candidates:
         return []
     overlap = {i: len(query & content_words(parts[i])) for i in candidates}
@@ -225,6 +284,9 @@ def relevant_sentences(hit: SearchHit, question: str) -> list[str]:
     # A short extract is preferred; conditions take precedence over the word budget.
     if best + 1 in candidates:
         selected.add(best + 1)
+    # Subscription cancellation's billing-period and no-automatic-refund rules are inseparable.
+    if hit.passage.section == "Cancel subscription renewal":
+        selected.update(candidates)
     return [parts[i] for i in sorted(selected)]
 
 

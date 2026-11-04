@@ -35,6 +35,10 @@ class Response:
     timings: dict[str, float] = field(default_factory=dict)
     partial: bool = False
     claim_checks: list[dict] = field(default_factory=list)
+    policy_topics: list[str] = field(default_factory=list)
+    missing_policy_topics: list[str] = field(default_factory=list)
+    classifier_margin: float = 0.0
+    classifier_alternatives: list[tuple[str, float]] = field(default_factory=list)
 
     def to_dict(self) -> dict:
         return asdict(self)

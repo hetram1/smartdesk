@@ -1,0 +1,16 @@
+{
+  "external_source": "CLINC150 / clinc/oos-eval",
+  "authors": "Larson et al., EMNLP-IJCNLP 2019",
+  "repository": "https://github.com/clinc/oos-eval",
+  "revision": "828f8093932c8fe6ca7936c3d2e52903b1c523de",
+  "raw_sha256": "36923c3705a59e08fe9c3883d8bc2dd966ef93e22cb78ac41171782a698d56e0",
+  "license": "CC-BY-3.0",
+  "license_source": "https://raw.githubusercontent.com/clinc/oos-eval/828f8093932c8fe6ca7936c3d2e52903b1c523de/LICENSE",
+  "original_texts_unchanged": true,
+  "selected_test_examples": 32,
+  "selection": "four test examples per listed intent, ordered by SHA256('smartdesk-final-v2|' + original question); no model-output filtering",
+  "scope_mapping": "Eight predeclared non-shop intents mapped to unsupported by the development agent. External question authorship does not make this an independently human-reviewed SmartDesk response benchmark.",
+  "internal_examples": 168,
+  "internal_origin": "Agent-authored after implementation freeze; fictional complaints/annotations under MIT",
+  "human_response_reviews_completed": 0
+}

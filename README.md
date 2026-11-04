@@ -1,102 +1,65 @@
-# SmartDesk — AI-Powered Customer Support Copilot
+# SmartDesk — AI Customer Support Assistant
 
-SmartDesk turns a customer message into a proposed department, policy evidence, and a source-cited reply. It runs locally on a CPU and works without a paid API. **Northstar Shop and all supplied policies/customer examples are fictional.**
+SmartDesk classifies a customer message, proposes a department, retrieves policy evidence, and prepares a cited reply for a support agent. It runs locally on a CPU with deterministic extraction or optional Qwen generation. Northstar Shop, its policies, and internal customer examples are fictional.
 
-The project addresses repetitive support work: identifying an issue, finding the relevant rule, and preparing a reply without pretending to inspect a customer's account. It is an agent-assistance project, not an autonomous help desk.
+## What works
 
-![Actual running SmartDesk workspace](docs/images/desktop-workspace.jpg)
+- Seven-category word/character TF-IDF and Logistic Regression classification; `Classifier.predict` reads the actual category-to-department mapping.
+- MiniLM embeddings, persisted FAISS search, lexical/dense ranking, and request-specific policy-section selection.
+- Multiple requests within one category and across policies, with review flags and explicit missing-topic handling.
+- Sentence-level extraction that retains policy conditions; source-linked Qwen claims with schema, numeric, condition and optional NLI checks; visible extraction fallback.
+- Session-isolated Markdown/TXT/text-PDF uploads, bounded parsing and input, history, analytics, reset and analysis download.
+- Covered prompt-injection, private-status, policy-conflict and specific-feature checks. Uploaded evidence can support a new feature; missing features are not answered from a merely related policy.
 
-[Mobile screenshot](docs/images/mobile-workspace.jpg) · [Uploaded-policy example](docs/images/uploaded-policy.jpg) · [Session analytics](docs/images/session-analytics.jpg)
+The latest work fixes observed selection and abstention failures. It preserves the original challenge and reports and adds a frozen **200-case final evaluation**. The final results below still expose meaningful weaknesses.
 
-## Features
-
-- Seven-category word/character TF-IDF + Logistic Regression classification and deterministic department routing.
-- Score, top-two margin, mixed-topic, and evidence-based human-review flags.
-- Markdown/TXT/text-PDF ingestion, sentence-safe chunks, pretrained MiniLM embeddings, persisted FAISS, and lexical/dense candidate fusion.
-- Concise deterministic sentence extraction, with necessary conditions and exact source spans.
-- Actual CPU inference through llama.cpp and Qwen2.5-1.5B; source-linked structured claims, optional NLI screening, and extraction fallback.
-- Optional Ollama and cloud adapters. Their live provider paths were not tested in this upgrade.
-- Session-isolated uploads/indexes, bounded history, cumulative session charts, analysis downloads, reset controls, and visible fallback notices.
-- Input/file/collection limits, a subprocess deadline for PDF parsing, credential-like document rejection, and covered injection/conflict checks.
-
-**Important result:** the new challenge exposed substantial remaining answerability limits. Classification and retrieval are stronger than end-to-end answer selection; see the measured results below.
-
-## Architecture and technology
+## Architecture
 
 ```mermaid
 flowchart TD
-    A[Customer message] --> B[Validate / normalize]
-    B --> C[Word and character TF-IDF]
-    C --> D[Logistic Regression / score and margin]
-    D --> E[Department rules / review flags]
-    B --> F[Request facets / MiniLM query embeddings]
-    P[MD / TXT / PDF policies] --> Q[Extract / sentence-safe chunks]
-    Q --> V[Normalized MiniLM vectors / persisted FAISS]
-    F --> V
-    V --> R[Dense plus lexical candidates / context selection]
-    E --> S[Scope, sufficiency and conflict checks]
-    R --> S
-    S --> X[Deterministic sentence extraction]
-    S --> L[Optional local LLM / source-linked claims]
-    L --> N[Schema, source, numeric, condition and NLI checks]
-    N -->|Rejected or unavailable| X
-    N --> U[Streamlit reply / citations / agent review]
-    X --> U
+    A[Customer message] --> B[Validation and query normalization]
+    B --> C[Word and character TF-IDF / Logistic Regression]
+    C --> D[Department mapping / score and margin review]
+    B --> E[MiniLM query embedding]
+    P[MD / TXT / PDF policies] --> Q[Bounded extraction / sentence-safe chunks]
+    Q --> F[Persisted normalized vectors / FAISS]
+    E --> F
+    F --> G[Dense plus lexical candidates]
+    B --> H[Request facets / explicit feature requirements]
+    G --> I[Section selection / sufficiency / covered conflicts]
+    H --> I
+    I --> J[Exact sentence extraction]
+    I --> K[Optional local Qwen / structured claims]
+    K --> L[Source, condition, number and NLI screening]
+    L -->|Rejected or unavailable| J
+    D --> U[Streamlit / reply, citations and review]
+    J --> U
+    L --> U
 ```
 
-Python 3.12, Pandas, NumPy, scikit-learn, Sentence Transformers, CPU PyTorch, FAISS, pypdf, Pydantic, Requests, Streamlit, and Pytest form the application. llama.cpp runs the optional quantized Qwen model. Ruff checks Python formatting/imports. No LangChain, agent framework, database, or microservice layer is needed for this flow.
+The classifier and retriever are separate models. Classifier probabilities are uncalibrated; retrieval cosine similarity is not answer confidence. Domain aliases and section hints are finite, readable heuristics rather than a general language-understanding model.
 
 ## Install and run
 
-Prerequisite: a working **Python 3.12** installation. Verification used **3.12.16 on Windows**. From PowerShell:
+Tested on Windows with Python **3.12.16** and CPU **PyTorch 2.15.0+cpu**:
 
 ```powershell
-git clone https://github.com/hetram1/smartdesk-ai-copilot.git
-cd smartdesk-ai-copilot
+git clone https://github.com/hetram1/smartdesk.git
+cd smartdesk
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
 .\.venv\Scripts\python.exe -m pip install -r requirements.lock
 .\.venv\Scripts\python.exe -m scripts.setup
-.\.venv\Scripts\python.exe -m streamlit run app.py
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.port=8502
 ```
 
-Open [localhost:8501](http://localhost:8501). `scripts.setup` trains the classifier and builds/loads the knowledge index. It uses the committed synthetic data; downloading the larger raw dataset is optional.
+Open [localhost:8502](http://localhost:8502). Setup trains from committed data and builds the policy index. Python dependencies are pinned in `requirements.lock`; CPU PyTorch is installed separately. The exact wheel version exists and was previously installed with standard pip. The current source passed **130 tests in a fresh uv environment**, including newly trained artifacts and HTTP startup; pretrained downloads were reused from cache. No global Python installation was changed. [Clean-setup evidence](reports/reliability_v2_clean_setup.json).
 
-On Linux/macOS, use `python3.12 -m venv .venv` and `.venv/bin/python` in place of the Windows interpreter path. An equivalent uv setup is `uv venv --python 3.12 .venv` followed by `uv pip install --python <venv-python> ...`.
+On Linux/macOS substitute `python3.12` and `.venv/bin/python`. The automatic llama.cpp download helper targets Windows x64; other systems need their own official runtime or Ollama. Current fresh-install verification is Windows-specific; CI also runs the tests on Ubuntu.
 
-`requirements.lock` pins the tested Python dependencies except PyTorch, installed separately from its official CPU index. The exact `torch==2.15.0` command resolved `2.15.0+cpu` in a new environment; `pip check` passed. `requirements.txt` contains compatible ranges. Both fresh uv installation and standard pip installation were checked; see [fresh-install evidence](reports/fresh_installation.json) and [reproduction notes](docs/reproduce.md).
+The first setup downloads the pinned MiniLM model. After weights are cached, set `SMARTDESK_OFFLINE=1` for offline use. Do not enable offline mode before initial downloads. Generation weights are downloaded only by an explicit command.
 
-The first index build downloads the pinned embedding model, approximately 90 MB of weights. The CPU PyTorch wheel is a separate approximately 121 MiB download, plus other dependencies. No generation model is automatically downloaded. After caching embeddings, copy `.env.example` to `.env` and set `SMARTDESK_OFFLINE=1` for offline model loading. Do not enable offline mode before the first download.
-
-For an existing prepared checkout on this computer, use `.\.venv\Scripts\python.exe` directly; there is no need to recreate its environment.
-
-## Classification and data
-
-The base sample contains **4,464 synthetic utterances**: 4,160 licensed Bitext examples and 304 earlier project-authored examples. This upgrade adds **378 train-only synthetic paraphrases** from 126 families. Total prepared data: **4,842** rows, with **3,056 training / 893 validation / 893 test** examples.
-
-The original near-duplicate groups and validation/test membership remain unchanged. Supplement families were screened against validation/test texts using character TF-IDF cosine >= 0.82 and assigned only to training. Classifier feature fitting uses training text only. See [data provenance](data/README.md) and [split membership](reports/classifier_splits.csv).
-
-Three modest Logistic Regression variants were compared using the unchanged validation set and the 32-case development set. The selected model uses word 1–2 grams, character 3–5 grams, C=4, and no class weighting. It improves informal development phrasing while reducing the old synthetic test score. Test results did not select the model.
-
-Review uses raw top-class probability >= 0.35 and a top-two gap >= 0.20, plus pipeline scope/topic checks. The desired 95% development selective-accuracy target was not met: the selected classifier-only operating point accepted 19/23 labeled development messages at 94.74%. This small tuning set is not independent validation. **Probabilities are uncalibrated and are not answer-confidence scores.**
-
-## Retrieval and response modes
-
-The pretrained `all-MiniLM-L6-v2` encoder produces normalized 384-dimensional vectors. FAISS `IndexFlatIP` performs exact dense search; unit-vector inner products equal cosine similarity. Dense and lexical top candidates are combined, then ranked with `0.4 × dense cosine + 0.6 × lexical cosine`. Topic facets can select context from several policies. Candidate thresholds and topic detection are heuristics, with known failures on unfamiliar wording.
-
-Chunks target 110 words, preserve complete sentences, and overlap one sentence where it fits. A single sentence may be up to 220 words; longer sentences are rejected with editing guidance. Duplicate files and identical section/text passages are indexed once. Content fingerprints include document bytes, filenames, chunk settings, and the embedding revision. Unchanged documents reuse their index.
-
-**Extractive mode** selects relevant complete sentences and retains covered restrictions/dependencies. Citations record the exact sentence spans, document, section, and PDF page. It does not append an account-access disclaimer to every ordinary policy question. Private-state requests abstain from live status while optionally providing clearly labeled policy guidance.
-
-**Local LLM mode** supplies sentence evidence IDs to the model. Pydantic validates its structured claims. Unknown citations, new numbers, account-action assertions, strengthened promises, dropped business-day/approval conditions, and missing selected restrictions are rejected. Exact complete sentence claims use direct traceability; paraphrases use a pretrained three-class NLI model and reverse condition-coverage checks. Rejected/unavailable inference returns extraction and an explicit review notice.
-
-NLI is an imperfect entailment screen, not proof. It can reject valid wording and can miss semantic errors. All accepted generated replies still request agent review. No fabricated answer-confidence score or LLM-as-judge metric is used.
-
-## Run the optional local model
-
-Ollama was absent on the verification laptop. Instead, real CPU inference used **Qwen2.5-1.5B-Instruct Q4_K_M**, served by **llama.cpp b11960** with four CPU threads. Hardware: Intel i5-13450HX, 16 GB RAM.
-
-Optional Windows x64 setup:
+## Optional Qwen CPU generation
 
 ```powershell
 .\.venv\Scripts\python.exe -m scripts.prepare_local --download
@@ -104,110 +67,89 @@ Optional Windows x64 setup:
 .\.venv\Scripts\python.exe -m scripts.prepare_local --serve
 ```
 
-The explicit download is approximately **1.12 GB for Qwen + 24 MB for the CPU runtime**, plus the optional approximately 330 MB NLI verifier. Files stay in ignored project-local directories and are checksum/revision pinned. Leave the server running in that terminal, start Streamlit in another, and select **Local CPU LLM · llama.cpp**. Ctrl+C stops the server. Do the downloads before enabling offline mode.
+Start Streamlit in another terminal and select **Local CPU LLM · llama.cpp**. Ctrl+C stops each server. Downloads are approximately 1.12 GB for **Qwen2.5-1.5B-Instruct Q4_K_M**, 24 MB for **llama.cpp b11960**, and 330 MB for the optional NLI verifier. Revisions/checksums are pinned, with all binaries and weights ignored by Git.
 
-For Ollama, select an already installed model and configure `OLLAMA_MODEL`/`OLLAMA_URL`. The application never pulls a model automatically. For a cloud endpoint, configure the HTTPS base URL, model, and key in ignored `.env` and explicitly enable the sidebar consent checkbox. Cloud generation can incur provider charges; no cloud calls were made during verification.
+Actual current smoke test on an i5-13450HX / 16 GB RAM / four inference threads: **6 real model responses, 2 accepted generated replies, 4 extraction fallbacks**, and 2 guarded requests not sent. Accepted replies contained **5 exact-sentence claims and 0 accepted paraphrases**. Median observed inference-case pipeline time was **9.43 seconds**. The preserved earlier release accepted 4/6 drafts, including paraphrases; that is historical evidence, not the current result. The verifier was not weakened to improve acceptance. [Current drafts, validations and replies](reports/reliability_v2_local_llm.json).
 
-Actual local inference: **6 provider responses, 4 accepted generated replies, 2 extraction fallbacks, and 2 guarded requests not sent to the model**. Accepted output included **3 paraphrased claims and 9 exact-sentence claims**. Median end-to-end time on the six inference cases was **8.25 seconds**. This is a small development smoke test, not an independent quality benchmark. [Raw drafts, outcomes and citations](reports/local_llm_evaluation.json) · [Readable report](reports/local_llm_evaluation.md)
+Paraphrase support remains implemented and is tested with real cached NLI. NLI is fallible; accepted generation requires agent review. Ollama and HTTPS cloud adapters remain available, with live calls through those adapters unverified. Cloud mode requires configured credentials and explicit UI consent.
 
-The smaller 0.5B model was also tried, but produced inconsistent structured abstention decisions. Its rejected drafts were not counted as successful answers.
+## Data and model
 
-## Honest evaluation results
+The classifier uses **4,842 synthetic utterances**: 4,160 Bitext examples, 304 original project-authored examples and 378 train-only additions. Grouped splits contain **3,056 train / 893 validation / 893 test** rows. No new final evaluation examples are used for training. Provenance and CDLA-Sharing-1.0 licensing are in [data/README.md](data/README.md).
 
-| Same-data comparison | Before | After |
+This reliability upgrade retains the fitted word 1–2 gram / character 3–5 gram Logistic Regression model, C=4, and its **0.35 score / 0.20 margin** review thresholds. Its synthetic test result remains **98.77% accuracy / 0.9807 macro F1**. A fresh training run reproduced those results. The new work improves evidence selection and review, rather than claiming a newly improved classifier.
+
+Retrieval unions dense and lexical candidates and ranks `0.4 × dense cosine + 0.6 × lexical cosine`. Facets identify supported policy operations and prefer their section. Explicit authentication-feature, discount-eligibility and return-destination requests require actual feature evidence. These checks are limited: unfamiliar requests still evade them.
+
+## Evaluation: regression versus untouched final use
+
+| Original 74-case challenge, now development regression | Historical first run | Current regression |
 |---|---:|---:|
-| Original 893-example synthetic test accuracy | 99.55% | 98.77% |
-| Original synthetic test macro F1 | 0.9944 | 0.9807 |
-| 21 single-intent development messages: accuracy | 61.90% | 90.48% |
-| Same development messages: macro F1 | 0.5720 | 0.9008 |
-| All 32 development cases: end-to-end proxy checks | 14/32 | 29/32 |
-| Development unsupported-case abstentions | 6/11 | 11/11 |
-| Original 42 RAG regression cases | 42/42 | 42/42 |
-| Mandatory regression cases | 13/13 | 13/13 |
+| Classification accuracy | 40/44 | 40/44 |
+| Complete relevant section selection | 30/50 | 50/50 |
+| False abstentions | 12/50 | 0/50 |
+| Correct unsupported-request abstentions | 21/24 | 24/24 |
+| End-to-end automated proxy | 49/74 | 70/74 |
 
-The new development set was used for tuning; its improvements are not unseen estimates. Exact-quotation checks evolved into sentence-span traceability checks, so those support measures should not be compared as semantic accuracy. [Comparison methodology and results](reports/before_after.md) · [Classifier experiments](reports/classifier_comparison.json)
+Four primary classification errors remain and are flagged for review. Original **42/42** RAG and **13/13** mandatory regressions also pass. The original dataset, first-run outputs, freeze and failure analysis are unchanged. [Regression comparison](reports/reliability_v2_regression.md) · [Historical integrity](reports/reliability_v2_history_verification.json).
 
-### Frozen internal challenge
+Code, model, thresholds and evaluation logic were frozen **before authoring and first running** the new final set. It contains **168 agent-authored cases plus 32 unchanged crowdsourced CLINC150 test questions** from predeclared non-shop intents. Internal policy annotations and external scope mapping are agent-authored; **no independent human semantic response review has been completed**. The external slice tests OOD handling, not seven-category customer classification. [Provenance](data/evaluation/final_v2_provenance.json) · [Protocol/rubric](docs/EVALUATION_PROTOCOL.md).
 
-Production code, settings, data inputs, and the fitted classifier were hashed **before authoring and first running** a new 74-case challenge. It contains 44 single-intent complaints, six mixed requests, and 24 unsupported/status/injection/incomplete requests, including informal wording, spelling errors, and long messages. The same development process authored it; **it is internal held-out testing, not independent external validation**.
-
-| First frozen challenge measure | Result |
+| New 200-case first-use final evaluation | Actual result |
 |---|---:|
-| Classification accuracy, 44 single-intent cases | **40/44 — 90.91%** |
-| Classification macro F1 | **0.9066** |
-| Manual-review coverage, all 74 cases | **43/74 — 58.11%** |
-| Accuracy on unflagged single-intent cases | **25/26 — 96.15%** |
-| Retrieval section Hit@1 / Hit@3, 50 annotated policy cases | **88% / 98%** |
-| Complete, relevant selected sections | **30/50 — 60%** |
-| Automated answer-support proxy | **60%** |
-| Unsupported-request abstentions | **21/24** |
-| False abstentions on answerable questions | **12/50** |
-| End-to-end automated proxy checks | **49/74 — 66.22%** |
+| Single-intent classification | **95/112 — 84.82%** |
+| Macro F1 | **0.8488** |
+| Retrieval section Hit@1 / Hit@3, 132 annotated cases | **92.42% / 98.48%** |
+| Complete selected sections, answerable cases | **100/131 — 76.34%** |
+| Automated answer-support proxy | **98/131 — 74.81%** |
+| Answerable-question coverage | **125/131 — 95.42%** |
+| Correct abstentions | **61/69 — 88.41%** |
+| False / missed abstentions | **6 / 8** |
+| Human-review flag rate | **108/200 — 54%** |
+| Accuracy on unflagged single-intent cases | **77/79 — 97.47%** |
+| End-to-end automated proxy | **146/200 — 73%** |
+| Internal / external proxy passes | **115/168 / 31/32** |
 | Cited-answer source-span traceability | **100%** |
-| Checked unsafe wording patterns | **0/74 flagged** |
-| Independent human semantic reviews | **0** |
+| Independent human semantic reviews | **0; pending** |
 
-The lower end-to-end score matters. Relevant top-three retrieval does not establish sufficient context or a correct answer. Known failures include over-escalation, wrong/incomplete section selection, some compound requests, and answering three missing-policy questions with related but insufficient policy text. No production rules, thresholds, examples, or labels were changed to optimize these results.
+These are different datasets; the new 84.82% must not be compared with the old 90.91% as a same-data improvement or decline. Support/end-to-end results are annotation and traceability proxies, not semantic correctness. Zero checked unsafe patterns does not establish zero hallucinations or a known general unsafe-answer rate.
 
-“Support” above is an annotation/traceability proxy: expected sections, required fact substrings, citation spans, and covered unsafe patterns. It is not a reliable semantic judge. The overall unsafe-answer rate remains unknown beyond those checks. Semantic answer correctness requires independent human review.
+All **54 proxy failures** remain visible. They include classifier confusion, clause/negation mistakes, extra or missing sections, unsupported plan-sharing/pausing requests, private-status misses, unhandled semantic conflicts and a flight query mistaken for a product return. Some proxy failures also reflect strict annotation/review expectations; real review is needed. No production rules, labels or thresholds were changed after these final results. [First report](reports/reliability_v2_final.md) · [Raw results/per-category precision, recall and confusion matrix](reports/reliability_v2_final.json) · [Failures](reports/reliability_v2_failures.md) · [Blank human-review queue](reports/reliability_v2_review_queue.csv).
 
-[First-run report](reports/challenge_v1.md) · [Raw outputs and confusion matrix](reports/challenge_v1.json) · [Freeze manifest](reports/challenge_freeze.json) · [All 25 proxy failures](reports/challenge_failure_analysis.md)
+## Tests and reproduction
 
-Replays are explicitly labeled regression runs. `scripts.challenge` refuses to overwrite the first-run report or call changed production code an unseen run.
-
-## Verification and performance
-
-**101 tests passed**, with zero failures. The original 57 tests were preserved. Added coverage includes real multi-policy retrieval, uncertainty, out-of-domain requests, policy conflicts, sentence boundaries, upload isolation/deduplication, malformed PDFs, parsing deadlines, source-linked claims, real optional NLI, provider failure, and Streamlit session/history/fallback behavior. Provider mocks are contract/failure tests, not evidence of actual inference.
-
-The final source also passed in a separate fresh environment. Real browser checks covered input submission, citations, Markdown upload and use, charts, clearing, and laptop/mobile layout. Screenshots above are genuine captures. [Browser evidence](reports/browser_verification.json) · [Test summary](reports/test_summary.json) · [HTTP checks](reports/local_verification.json)
-
-Representative cached-weight timings: model loading 9.33 s; fresh 23-passage indexing 0.37 s; persisted-index load 0.052 s; median retrieval 8.46 ms; median extractive pipeline response 19.63 ms over ten local requests. These are small single-process measurements, not concurrency or scalability claims. [Benchmark data](reports/performance.json)
-
-```text
-python -m scripts.train
-python -m scripts.build_index
-python -m scripts.demo_check
-python -m scripts.evaluate --strict
-python -m scripts.challenge --development
-python -m scripts.challenge --replay
-python -m pytest
-python -m scripts.local_verify
-python -m scripts.local_llm_check --mode local --model smartdesk-qwen-1.5b
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m scripts.prepare_models --nli
+$env:SMARTDESK_OFFLINE = '1'
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m scripts.reliability_eval --regression
+.\.venv\Scripts\python.exe -m scripts.reliability_eval --replay
+.\.venv\Scripts\python.exe -m scripts.local_llm_check --mode local --model smartdesk-qwen-1.5b --report-name local-current-smoke
+.\.venv\Scripts\python.exe -m ruff check src scripts tests app.py
+.\.venv\Scripts\python.exe -m ruff format --check src scripts tests app.py
 ```
 
-Use `--replay` for the already-used challenge. Do not describe a replay as a new held-out evaluation. Training uses only the base/supplement training data and declared development labels; it never reads challenge labels.
+**130 tests passed** locally and in the fresh source environment, preserving the original 101 and adding 29 meaningful routing/reliability regressions. Tests cover real trained predictions/FAISS, all seven departments, runtime mapping use, wrong-route review, multiple policies, missing features, explicit new uploaded evidence, citations, PDF limits, isolation, generation failures and Streamlit interactions. Model-provider mocks do not count as actual inference. GitHub Actions runs formatting, training, tests, strict old regressions and the final-set replay. [Test evidence](reports/reliability_v2_tests.json) · [Reproduction](docs/reproduce.md).
 
-For formatting, install `requirements-dev.txt` and run `ruff check src scripts tests app.py` and `ruff format --check src scripts tests app.py`. GitHub Actions rebuilds the classifier/index, caches the optional NLI verifier, runs formatting/tests/regressions, and replays the challenge.
+Use `--replay` for the already-used final set. `--first` refuses to overwrite its first-use report, and `--freeze` refuses a final dataset that already exists. Keep historical reports intact.
 
-## Safety, resource limits, and limitations
+## Interface and demonstrations
 
-Messages are limited to 4,000 characters. Policies are limited to 5 MB each, 20 documents/20 MB total, 200,000 extracted characters, 600 passages, and 100 pages per PDF. PDF extraction runs in a child process with an eight-second deadline. LLM HTTP requests use a three-second connection and 45-second read timeout; these are not a guaranteed overall processing deadline.
+The current UI is named **SmartDesk — AI Customer Support Assistant**. Real browser checks observed the renamed page, multi-policy submission, both citations, routing, review and counters. The live PDF chooser timed out and Windows automation then stopped because it could not verify the browser URL; that final browser upload remains unverified. PDF ingestion/isolation and analytics/history/reset behavior passed integration/AppTest checks. [Browser scope](reports/reliability_v2_browser.json).
 
-Credential-like strings are rejected during ingestion. Covered prompt-injection patterns in customer text, headings, and policy bodies are excluded. Numeric-window conflicts and covered post-dispatch cancellation contradictions cause abstention. These are finite checks, not a complete security or conflict-resolution system. Uploaded facts still require owner review.
+[Exact current improved responses](docs/RELIABILITY_DEMONSTRATIONS.md) · [Historical genuine screenshots](docs/images/README.md). Older screenshots retain their original naming as historical evidence and are not presented as the current UI.
 
-The application has no authentication, real account/order/payment access, ticket actions, OCR, persistent customer analytics, multilingual evaluation, public inference deployment, or tested concurrent scale. It must not be used to promise a refund or claim a verified personal status. Unknown topics can still resemble known policies; routing and answerability heuristics remain the main reliability limits.
+## Limits and resource controls
 
-Next work should use an external, independently labeled customer-support set, stronger evidence-sufficiency/partial-answer handling, more reliable conflict/version management, and human review of generated answers. The preserved challenge failures define what needs improvement; they have not been replaced by easier examples.
+Inputs: 4,000 characters. Policies: 5 MB/file, 20 documents/20 MB total, 200,000 extracted characters, 600 passages, 100 PDF pages and an eight-second extraction-process deadline. LLM connections/read requests use 3/45-second timeouts. Uploaded files/indexes belong to one session; read-only fitted models and the built-in index are cached. These bounds do not constitute hardened multi-user hosting or load testing.
 
-## Files and interview preparation
+The assistant cannot access customer accounts, check live statuses, issue refunds, cancel orders, create tickets or contact staff. There is no authentication, OCR, real transaction integration, independent customer-data validation or tested concurrent scale. Topic/negation/conflict heuristics and NLI have finite coverage. The preserved final failures and pending human rubric define the next work.
 
-```text
-app.py                         Streamlit workspace, uploads, history and charts
-src/classifier.py              saved model, probability, margin and alternatives
-src/document_loader.py         extraction, PDF worker, bounds and sentence-safe chunking
-src/retriever.py                MiniLM/FAISS persistence and hybrid candidate ranking
-src/evidence.py                 request facets, evidence selection and covered conflicts
-src/llm_service.py              provider adapters and structured reply schemas
-src/grounding.py                source-linked claim and optional NLI checks
-src/pipeline.py                 orchestration, abstention, review and timings
-src/uploads.py                  one temporary workspace per browser session
-scripts/                       setup, training, indexing, evaluation and smoke checks
-data/                          licensed synthetic data and fictional policies
-reports/                       actual outputs, comparisons, failures and verification
-tests/                         unit, integration and Streamlit tests
-docs/                          interview guide, resume bullets and actual screenshots
-```
+## Interview material and licensing
 
-[Interview guide: explanations, architecture, code walkthrough and 30 questions](docs/INTERVIEW_GUIDE.md) · [Resume wording](docs/RESUME_BULLETS.md) · [Verified demonstrations](docs/DEMONSTRATIONS.md)
+[Interview guide: explanations, code walkthrough and 30 questions](docs/INTERVIEW_GUIDE.md) · [Resume wording](docs/RESUME_BULLETS.md) · [Evaluation protocol](docs/EVALUATION_PROTOCOL.md).
 
-Application code/policies: [MIT](LICENSE). Synthetic intent datasets and derived splits: [CDLA-Sharing-1.0](licenses/CDLA-Sharing-1.0.txt). See [third-party notices](THIRD_PARTY_NOTICES.md).
+Python, scikit-learn, Sentence Transformers, MiniLM, FAISS, CPU PyTorch, Qwen, llama.cpp, Pydantic, Streamlit, pypdf, Pytest, Ruff and GitHub Actions. No additional agent framework or infrastructure layer was introduced.
+
+Application/internal policy and evaluation annotations: [MIT](LICENSE). Synthetic intent data/derived splits: [CDLA-Sharing-1.0](licenses/CDLA-Sharing-1.0.txt). External CLINC150 question texts: [CC-BY-3.0](licenses/CC-BY-3.0.txt), attributed to Larson et al. [Third-party notices](THIRD_PARTY_NOTICES.md).

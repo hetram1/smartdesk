@@ -95,3 +95,11 @@ class Retriever:
         return sorted(
             hits, key=lambda h: (0.4 * h.score + 0.6 * h.lexical_score, h.passage.id), reverse=True
         )[:k]
+
+    def search_facet(self, facet, k: int = 6) -> list[SearchHit]:
+        """Prefer an identified policy section; arbitrary uploaded headings still use retrieval."""
+        hits = self.search(facet.query, k=k)
+        exact = [
+            h for h in hits if h.passage.section.casefold() == (facet.section or "").casefold()
+        ]
+        return exact or hits

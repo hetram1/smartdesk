@@ -5,7 +5,13 @@ from pathlib import Path
 
 from src.classifier import Classifier
 from src.embeddings import Embedder
-from src.evidence import needs_clarification, policy_conflicts, request_facets, sufficient
+from src.evidence import (
+    needs_clarification,
+    policy_conflicts,
+    request_facets,
+    requested_details,
+    sufficient,
+)
 from src.guardrails import inspect_message, safe_evidence
 from src.llm_service import LLMService
 from src.preprocessing import validate_message
@@ -54,19 +60,19 @@ class SupportPipeline:
             reasons.append(
                 "The classifier route differs from the policy topics; confirm the department"
             )
-        mixed = len(categories) > 1 and bool(
-            re.search(r"\b(and|both|also|plus)\b", message, re.IGNORECASE)
-        )
+        mixed = len(categories) > 1
         secondary = [c for c in categories if c != prediction.category] if mixed else []
         if mixed:
             reasons.append("Multiple policy topics require an agent to confirm routing")
+        elif len(facets) > 1:
+            reasons.append("Multiple policy requests require an agent to confirm completeness")
         raw_hits = self.retriever.search(message, k=3)
         all_hits = {h.passage.id: h for h in raw_hits}
         selected, missing = [], []
         decision = inspect_message(message)
         if not decision.answer or decision.kind == "private_state":
             for facet in facets:
-                hits = self.retriever.search(facet.query, k=3)
+                hits = self.retriever.search_facet(facet)
                 all_hits.update({h.passage.id: h for h in hits})
                 eligible = [h for h in safe_evidence(hits) if sufficient(h, facet.query)]
                 if eligible:
@@ -79,7 +85,35 @@ class SupportPipeline:
                 if selected and selected[0].score < 0.58:
                     selected = []
                 reasons.append("The message does not clearly match a trained support topic")
-        selected = selected[:4]
+            details = requested_details(message)
+            if details:
+                detail_hits = self.retriever.search(message, k=6)
+                all_hits.update({h.passage.id: h for h in detail_hits})
+                matched = []
+                for name, pattern in details:
+                    candidates = [
+                        h
+                        for h in safe_evidence(detail_hits)
+                        if re.search(pattern, h.passage.text, re.IGNORECASE)
+                        and sufficient(h, message)
+                    ]
+                    if candidates:
+                        matched.append(candidates[0])
+                    else:
+                        missing.append(name)
+                # A broad price/security/return paragraph cannot answer a missing specific feature.
+                if not re.search(r"\band\b|\balso\b|;", message, re.IGNORECASE):
+                    selected = matched
+                else:
+                    selected = matched + [
+                        h
+                        for h in selected
+                        if not any(
+                            f.section == h.passage.section and f.name == "subscription_billing"
+                            for f in facets
+                        )
+                    ]
+        selected = list({h.passage.id: h for h in selected}.values())[:6]
         retrieved = [
             {
                 **h.passage.to_dict(),
@@ -123,6 +157,10 @@ class SupportPipeline:
                 if "claim-validated" in mode
                 else "Exact sentence traceability; relevance is heuristic",
                 claim_checks=self.llm.last_claim_checks if "claim-validated" in mode else [],
+                policy_topics=[f.name for f in facets],
+                missing_policy_topics=missing,
+                classifier_margin=prediction.margin,
+                classifier_alternatives=list(prediction.alternatives),
                 timings={
                     "classification_ms": round((classification_done - start) * 1000, 2),
                     "retrieval_ms": round((retrieval_done - classification_done) * 1000, 2),
@@ -136,7 +174,7 @@ class SupportPipeline:
             return result(
                 decision.answer, mode="safety abstention", abstained=True, kind=decision.kind
             )
-        if needs_clarification(message):
+        if needs_clarification(message) and not any(f.name == "capabilities" for f in facets):
             reasons.append("There is not enough detail to identify the requested policy")
             return result(
                 "Could you clarify what happened and what you need help with—for example, "

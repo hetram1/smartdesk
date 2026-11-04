@@ -26,6 +26,5 @@ jobs:
           SMARTDESK_OFFLINE: '1'
         run: |
           python -m pytest --junitxml=reports/pytest-results.xml
-          python -m scripts.demo_check
-          python -m scripts.evaluate --strict
-          python -m scripts.challenge --replay
+          python -m scripts.reliability_eval --regression
+          python -m scripts.reliability_eval --replay
