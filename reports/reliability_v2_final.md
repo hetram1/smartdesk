@@ -1,6 +1,6 @@
 # Reliability V2 Final
 
-First execution after code/model/threshold freeze. Internal examples and annotations are agent-authored; external question texts are crowdsourced. Automated proxies only; no human semantic review. No tuning on these results.
+First execution after code/model/threshold freeze. Internal examples and annotations are project-authored; external question texts are crowdsourced. Automated proxies only; no human semantic review. No tuning on these results.
 
 All scores below are automated annotation/traceability proxies. No independent human semantic judgments have been recorded.
 

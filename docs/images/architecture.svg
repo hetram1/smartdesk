@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 656" width="1120" height="656" role="img" aria-label="SmartDesk end-to-end architecture diagram">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#B45309"/>
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <style>
+    .font-sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .font-mono { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; }
+    .title { font-size: 20px; font-weight: 700; fill: #0F172A; letter-spacing: -0.3px; }
+    .subtitle { font-size: 12.5px; fill: #475569; }
+    .pill-text { font-size: 11px; font-weight: 700; letter-spacing: 0.7px; }
+    .card-title { font-size: 13.5px; font-weight: 700; fill: #0F172A; }
+    .card-sub { font-size: 11.5px; fill: #475569; }
+    .mono-sub { font-size: 10.5px; fill: #475569; }
+    .small-note { font-size: 11px; font-weight: 600; fill: #475569; }
+  </style>
+
+  <!-- Canvas -->
+  <rect x="6" y="6" width="1108" height="644" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="38" class="font-sans title">SmartDesk — System Architecture</text>
+  <text x="36" y="57" class="font-sans subtitle">Local-first ticket routing, hybrid policy retrieval, claim verification, and deterministic fallback</text>
+  <rect x="860" y="23" width="226" height="30" rx="15" fill="#CCFBF1" stroke="#14B8A6" stroke-width="1"/>
+  <text x="973" y="42" text-anchor="middle" class="font-sans pill-text" fill="#0F766E">CPU-FIRST · NO CLOUD REQUIRED</text>
+
+  <!-- Input Node -->
+  <rect x="350" y="78" width="420" height="52" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.8"/>
+  <text x="560" y="100" text-anchor="middle" class="font-sans card-title">Customer Support Message</text>
+  <text x="560" y="118" text-anchor="middle" class="font-sans card-sub">Validated &amp; normalized text (4,000-character limit · preprocessing.py)</text>
+
+  <!-- Split Connectors -->
+  <line x1="560" y1="130" x2="560" y2="148" stroke="#475569" stroke-width="1.6"/>
+  <line x1="190" y1="148" x2="930" y2="148" stroke="#475569" stroke-width="1.6"/>
+  <line x1="190" y1="148" x2="190" y2="168" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="560" y1="148" x2="560" y2="168" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="930" y1="148" x2="930" y2="168" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <!-- Column 1: Classification & Routing -->
+  <rect x="36" y="170" width="308" height="252" rx="12" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.5"/>
+  <rect x="52" y="182" width="176" height="22" rx="6" fill="#CCFBF1"/>
+  <text x="62" y="197" class="font-sans pill-text" fill="#0F766E">1. CLASSIFY &amp; ROUTE</text>
+
+  <rect x="52" y="214" width="276" height="52" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="190" y="236" text-anchor="middle" class="font-sans card-title">Word + Char TF-IDF Union</text>
+  <text x="190" y="253" text-anchor="middle" class="font-sans card-sub">Word 1–2 n-grams + char-wb 3–5 n-grams</text>
+
+  <line x1="190" y1="266" x2="190" y2="282" stroke="#0F766E" stroke-width="1.4" marker-end="url(#arrow-teal)"/>
+
+  <rect x="52" y="284" width="276" height="52" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="190" y="306" text-anchor="middle" class="font-sans card-title">Logistic Regression (C=4)</text>
+  <text x="190" y="323" text-anchor="middle" class="font-sans card-sub">7 categories · score &amp; top-two margin</text>
+
+  <line x1="190" y1="336" x2="190" y2="352" stroke="#0F766E" stroke-width="1.4" marker-end="url(#arrow-teal)"/>
+
+  <rect x="52" y="354" width="276" height="56" rx="8" fill="#F0FDFA" stroke="#5EEAD4" stroke-width="1.2"/>
+  <text x="190" y="375" text-anchor="middle" class="font-sans card-title">Department Router &amp; Triage</text>
+  <text x="190" y="393" text-anchor="middle" class="font-mono mono-sub">p &lt; 0.35 or margin &lt; 0.20 → Review</text>
+
+  <!-- Column 2: Hybrid Retrieval & Facets -->
+  <rect x="368" y="170" width="384" height="252" rx="12" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.5"/>
+  <rect x="384" y="182" width="196" height="22" rx="6" fill="#E0F2FE"/>
+  <text x="394" y="197" class="font-sans pill-text" fill="#0369A1">2. RETRIEVE &amp; SELECT</text>
+
+  <rect x="384" y="214" width="352" height="52" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="560" y="236" text-anchor="middle" class="font-sans card-title">Bounded Policy Loader (.md, .txt, .pdf)</text>
+  <text x="560" y="253" text-anchor="middle" class="font-sans card-sub">110-word sentence chunks · 8s PDF timeout · session-isolated</text>
+
+  <line x1="560" y1="266" x2="560" y2="282" stroke="#475569" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <rect x="384" y="284" width="352" height="52" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="560" y="306" text-anchor="middle" class="font-sans card-title">MiniLM-L6-v2 FAISS + Lexical TF-IDF</text>
+  <text x="560" y="323" text-anchor="middle" class="font-mono mono-sub">0.40 × dense cosine + 0.60 × lexical overlap</text>
+
+  <line x1="560" y1="336" x2="560" y2="352" stroke="#475569" stroke-width="1.4" marker-end="url(#arrow)"/>
+
+  <rect x="384" y="354" width="352" height="56" rx="8" fill="#F0F9FF" stroke="#7DD3FC" stroke-width="1.2"/>
+  <text x="560" y="375" text-anchor="middle" class="font-sans card-title">Facet, Sufficiency &amp; Feature Gates</text>
+  <text x="560" y="393" text-anchor="middle" class="font-sans card-sub">Multi-topic routing · explicit feature checks · retains conditions</text>
+
+  <!-- Column 3: Guardrails & Conflict Checks -->
+  <rect x="774" y="170" width="312" height="252" rx="12" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.5"/>
+  <rect x="790" y="182" width="188" height="22" rx="6" fill="#FEF3C7"/>
+  <text x="800" y="197" class="font-sans pill-text" fill="#B45309">3. SAFETY &amp; ABSTENTION</text>
+
+  <rect x="790" y="214" width="280" height="44" rx="8" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.1"/>
+  <text x="804" y="233" class="font-sans card-title">Prompt-Injection Filter</text>
+  <text x="804" y="249" class="font-sans card-sub">Rejects query overrides &amp; unsafe policy text</text>
+
+  <rect x="790" y="264" width="280" height="44" rx="8" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.1"/>
+  <text x="804" y="283" class="font-sans card-title">Private-State Boundary</text>
+  <text x="804" y="299" class="font-sans card-sub">Blocks account/status fabrication; labels guidance</text>
+
+  <rect x="790" y="314" width="280" height="44" rx="8" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.1"/>
+  <text x="804" y="333" class="font-sans card-title">Scope &amp; Clarification Gate</text>
+  <text x="804" y="349" class="font-sans card-sub">Abstains cleanly on OOD or vague queries</text>
+
+  <rect x="790" y="364" width="280" height="44" rx="8" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.1"/>
+  <text x="804" y="383" class="font-sans card-title">Cross-Policy Conflict Check</text>
+  <text x="804" y="399" class="font-sans card-sub">Escalates conflicting windows or rules</text>
+
+  <!-- Vertical Connectors to Row 3 (Zero crossings) -->
+  <line x1="560" y1="422" x2="560" y2="452" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M 560 436 L 190 436 L 190 452" fill="none" stroke="#0F766E" stroke-width="1.6" marker-end="url(#arrow-teal)"/>
+  <line x1="930" y1="422" x2="930" y2="452" stroke="#B45309" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+
+  <!-- Row 3 Left: Extractive Synthesis -->
+  <rect x="36" y="454" width="300" height="142" rx="12" fill="#FFFFFF" stroke="#14B8A6" stroke-width="1.6"/>
+  <rect x="52" y="466" width="184" height="22" rx="6" fill="#CCFBF1"/>
+  <text x="62" y="481" class="font-sans pill-text" fill="#0F766E">DEFAULT · EXTRACTIVE</text>
+  <text x="52" y="510" class="font-sans card-title">Exact Sentence Synthesis</text>
+  <text x="52" y="530" class="font-sans card-sub">• Zero external calls (~20 ms median)</text>
+  <text x="52" y="549" class="font-sans card-sub">• Preserves deadlines &amp; exceptions</text>
+  <text x="52" y="568" class="font-sans card-sub">• Inline [1][2] document citations</text>
+  <text x="52" y="587" class="font-sans card-sub">• Safe fallback target on LLM errors</text>
+
+  <!-- Row 3 Center: Optional LLM + Verifier -->
+  <rect x="380" y="454" width="362" height="142" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="396" y="466" width="224" height="22" rx="6" fill="#F1F5F9"/>
+  <text x="406" y="481" class="font-sans pill-text" fill="#334155">OPTIONAL · VALIDATED LLM</text>
+
+  <rect x="396" y="496" width="330" height="40" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="561" y="513" text-anchor="middle" class="font-sans card-title">llama.cpp (Qwen2.5-1.5B) · Ollama · Cloud</text>
+  <text x="561" y="528" text-anchor="middle" class="font-sans card-sub">Structured JSON claims linked to sentence evidence IDs</text>
+
+  <rect x="396" y="544" width="330" height="42" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="561" y="562" text-anchor="middle" class="font-sans card-title">Claim Verification Gate (grounding.py)</text>
+  <text x="561" y="578" text-anchor="middle" class="font-sans card-sub">Schema · numeric &amp; modal checks · MiniLM NLI screen</text>
+
+  <!-- Fallback arrow from Verifier to Extractive -->
+  <line x1="380" y1="565" x2="338" y2="565" stroke="#B45309" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow-amber)"/>
+  <text x="358" y="555" text-anchor="middle" class="font-sans" font-size="9.5" font-weight="700" fill="#B45309">Fallback</text>
+
+  <!-- Direct LLM -> UI arrow -->
+  <line x1="742" y1="525" x2="772" y2="525" stroke="#0F766E" stroke-width="1.6" marker-end="url(#arrow-teal)"/>
+
+  <!-- Row 3 Right: Streamlit UI -->
+  <rect x="774" y="454" width="312" height="142" rx="12" fill="#0F172A" stroke="#0F172A" stroke-width="1.5"/>
+  <rect x="790" y="466" width="166" height="22" rx="6" fill="#1E293B"/>
+  <text x="800" y="481" class="font-sans pill-text" fill="#5EEAD4">AGENT WORKSPACE</text>
+  <text x="790" y="510" class="font-sans" font-size="14" font-weight="700" fill="#F8FAFC">Streamlit UI (app.py)</text>
+  <text x="790" y="531" class="font-sans" font-size="11.5" fill="#CBD5E1">• Suggested reply &amp; clickable citations</text>
+  <text x="790" y="550" class="font-sans" font-size="11.5" fill="#CBD5E1">• Review flags &amp; retrieved evidence view</text>
+  <text x="790" y="569" class="font-sans" font-size="11.5" fill="#CBD5E1">• Session policy uploads &amp; analytics tab</text>
+  <text x="790" y="588" class="font-sans" font-size="11.5" fill="#CBD5E1">• One-click JSON analysis export</text>
+
+  <!-- Bottom Routing & Extractive Lanes (Completely separate, zero intersections) -->
+  <path d="M 186 596 L 186 614 L 870 614 L 870 598" fill="none" stroke="#0F766E" stroke-width="1.5" marker-end="url(#arrow-teal)"/>
+  <text x="530" y="610" text-anchor="middle" class="font-sans small-note" fill="#0F766E">Extractive response &amp; source quotes</text>
+
+  <path d="M 36 382 L 20 382 L 20 634 L 970 634 L 970 598" fill="none" stroke="#64748B" stroke-width="1.3" stroke-dasharray="5 3" marker-end="url(#arrow-slate)"/>
+  <text x="530" y="630" text-anchor="middle" class="font-sans small-note" fill="#64748B">Category prediction, mapped department &amp; triage signals</text>
+</svg>

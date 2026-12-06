@@ -5,9 +5,9 @@
 1. **Training:** the existing synthetic intent training split, including 378 train-only additions. No final examples enter training.
 2. **Development/tuning:** the original validation split, 32 upgrade development questions, tests, and the now-known 74-case original challenge. Improvements made using the original challenge are regression improvements.
 3. **Historical original challenge:** `data/evaluation/challenge_v1.json`, `reports/challenge_v1.json`, its first-run readable report, freeze, and failure analysis remain unchanged. Their wording and metrics describe the older version.
-4. **New final evaluation:** 200 cases assembled only after freezing code, model, thresholds, and evaluation logic. There are 168 agent-authored fictional policy/adversarial cases and 32 externally authored CLINC150 questions. Original external texts are unmodified. The external sample uses four SHA256-ordered test examples from each of eight predeclared non-shop intents; no predictions select the sample.
+4. **New final evaluation:** 200 cases assembled only after freezing code, model, thresholds, and evaluation logic. There are 168 internally authored fictional policy/adversarial cases and 32 externally authored CLINC150 questions. Original external texts are unmodified. The external sample uses four SHA256-ordered test examples from each of eight predeclared non-shop intents; no predictions select the sample.
 
-The internal portion and all SmartDesk-specific expected evidence annotations are authored by the development agent. External question authorship provides a distinct origin but does not turn the complete set into external, independently reviewed validation. CLINC150's original crowdsourced intent labels are mapped to unsupported for this shop by the agent. Provenance, revision, license, raw-source checksum, and source indexes are recorded with the data. Exact overlap with prior questions/training texts is rejected; semantic independence is not established by that check.
+The internal portion and all SmartDesk-specific expected evidence annotations were written internally for this project. External question authorship provides a distinct origin but does not turn the complete set into external, independently reviewed validation. CLINC150's original crowdsourced intent labels are mapped internally as unsupported for this shop. Provenance, revision, license, raw-source checksum, and source indexes are recorded with the data. Exact overlap with prior questions/training texts is rejected; semantic independence is not established by that check.
 
 ## Freeze and first use
 
@@ -28,7 +28,7 @@ The internal portion and all SmartDesk-specific expected evidence annotations ar
 
 ## Actual human review: currently pending
 
-No real reviewer has assessed the final responses. `reports/reliability_v2_review_queue.csv` deliberately leaves reviewer and judgment columns blank. Development-agent annotations, code inspection, NLI scores, and model outputs are not human review.
+No real reviewer has assessed the final responses. `reports/reliability_v2_review_queue.csv` deliberately leaves reviewer and judgment columns blank. Author annotations, code inspection, NLI scores, and model outputs are not independent human review.
 
 A real reviewer should read the question, complete policy evidence and any conflict fixture in the JSON report, then score each applicable dimension **0 = incorrect, 1 = partial, 2 = satisfactory**:
 

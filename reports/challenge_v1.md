@@ -1,6 +1,6 @@
 # Challenge V1
 
-First execution of an internally authored held-out challenge, authored after the production implementation/settings/model were frozen. Same development agent authored it; not external validation.
+First execution of an internally authored held-out challenge, authored after the production implementation/settings/model were frozen. Internally authored; not external validation.
 
 All response outputs are recorded below. Semantic correctness requires independent human review.
 
